@@ -30,9 +30,8 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## C. Entry point
 
-- [ ] **T5 · Add a minimal app entry point** · Claude · S01-R2.1, S01-R2.2, S01-R6.1
+- [x] **T5 · Add a minimal app entry point** · Claude · S01-R2.1, S01-R2.2, S01-R6.1
   - `App/HouseRemindersApp.swift` with `@main`, and `App/RootView.swift` showing a static `Text("Conectando…")` for now.
-  - Remove the template's empty `example()` test.
   - *Verify:* `xcodebuild build` for an iPhone simulator succeeds, so `main` is buildable again before Firebase comes in. Exactly one `@main` in the target (`grep -r "@main"`).
 
 ## D. Firebase console
@@ -62,6 +61,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 - [ ] **T10 · `SignInFailure` with tests** · Claude · S01-R5.5, S01-R5.7, S01-R6.3
   - `Domain/SignInFailure.swift`: cases, error-code constants, `message`, `fullMessage`, `debugCode`.
   - `HouseRemindersTests/SignInFailureTests.swift`: parameterized test for every row of the design table, plus an unknown error.
+  - Delete the template's `HouseRemindersTests.swift` (empty `example()` test) in the same commit, so the test folder is never empty.
   - *Verify:* `xcodebuild test` passes.
 
 - [ ] **T11 · Auth service** · Claude · S01-R5.1, S01-R5.2, S01-R5.3
@@ -105,3 +105,4 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 - 2026-11-25: first version.
 - 2026-11-25: tasks approved; implementation started.
+- 2026-11-25: moved "remove the template's example test" from T5 to T10: deleting the only test file removes the `HouseRemindersTests` folder, which the test target needs.

@@ -224,12 +224,13 @@ Progress on [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/task
 | T2 · Remove the template code | Before deleting, the prototype's 7 chore titles (only in the uncommitted `AppView.swift`) were saved in the project design §3, with suggested frequencies to confirm in stage 02. Then `Example/`, `AppView.swift` and `Models/` were deleted and every old template path removed from git. Checks passed: no `Moment` / `DataContainer` / `Hexagon` / `TemplateView` references, and `git status` shows only clean deletions. The app has no `@main` until T5, so it doesn't build in between. |
 | T3 · Remove the template assets | Deleted `Assets.xcassets/Images/` (`Concert`, `Relax`, `Study`) and `Assets.xcassets/Colors/` (`Ember`, `Ocean`, `Ruby`, `Sapphire`). No remaining file referenced them. Check passed: the catalog holds only `AppIcon`, `AccentColor` and `Contents.json`. |
 | T4 · Update `.gitignore` | Added `.DS_Store` and `GoogleService-Info.plist` (with a comment pointing to README › Setup). Checks passed: `git status` no longer lists any `.DS_Store`, none is tracked, and `git check-ignore` confirms the plist path is ignored before the file even exists. Group B (cleanup) is complete. |
+| T5 · Add a minimal app entry point | Added `App/HouseRemindersApp.swift` (the only `@main`) and `App/RootView.swift`, which shows `ProgressView("Conectando…")` for now. **Spec change:** removing the template's example test would have deleted the `HouseRemindersTests` folder, which the test target needs, so that sub-step moved to T10, where `SignInFailureTests.swift` replaces it (logged in the tasks change log). Checks passed: `xcodebuild build` on the iPhone 17 simulator (iOS 26.2) succeeded with no errors or warnings, so the project builds again; `grep` finds exactly one `@main`. |
 
 ---
 
 ## Current status
 
 - **Specs approved:** project requirements, design and roadmap; stage 01 requirements, design and tasks.
-- **In progress:** stage 01 implementation. T1–T4 done; next is T5 (minimal app entry point, so the project builds again).
-- **Code:** template removed; no new code yet.
+- **In progress:** stage 01 implementation. T1–T5 done; next is T6, **Caio's task**: set up the Firebase project in the console and download `GoogleService-Info.plist`.
+- **Code:** template removed; minimal entry point in place; the app builds.
 - **Git:** on branch `stage/01-firebase-setup`; specs and journal committed; not pushed yet.
