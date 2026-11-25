@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4E5F51132F50B1CE002A4ED4 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4E5F51112F50B1CE002A4ED4 /* FirebaseAuth */; };
+		4E5F51142F50B1CE002A4ED4 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4E5F51122F50B1CE002A4ED4 /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		4E5F50E92F50B1CE002A4ED4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +57,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4E5F51132F50B1CE002A4ED4 /* FirebaseAuth in Frameworks */,
+				4E5F51142F50B1CE002A4ED4 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +119,8 @@
 			);
 			name = HouseReminders;
 			packageProductDependencies = (
+				4E5F51112F50B1CE002A4ED4 /* FirebaseAuth */,
+				4E5F51122F50B1CE002A4ED4 /* FirebaseFirestore */,
 			);
 			productName = HouseReminders;
 			productReference = 4E5F50DB2F50B1CD002A4ED4 /* HouseReminders.app */;
@@ -195,6 +204,9 @@
 			);
 			mainGroup = 4E5F50D22F50B1CD002A4ED4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4E5F51102F50B1CE002A4ED4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4E5F50DC2F50B1CD002A4ED4 /* Products */;
 			projectDirPath = "";
@@ -578,6 +590,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4E5F51102F50B1CE002A4ED4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4E5F51112F50B1CE002A4ED4 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E5F51102F50B1CE002A4ED4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		4E5F51122F50B1CE002A4ED4 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E5F51102F50B1CE002A4ED4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4E5F50D32F50B1CD002A4ED4 /* Project object */;
 }

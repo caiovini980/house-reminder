@@ -226,12 +226,13 @@ Progress on [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/task
 | T4 · Update `.gitignore` | Added `.DS_Store` and `GoogleService-Info.plist` (with a comment pointing to README › Setup). Checks passed: `git status` no longer lists any `.DS_Store`, none is tracked, and `git check-ignore` confirms the plist path is ignored before the file even exists. Group B (cleanup) is complete. |
 | T5 · Add a minimal app entry point | Added `App/HouseRemindersApp.swift` (the only `@main`) and `App/RootView.swift`, which shows `ProgressView("Conectando…")` for now. **Spec change:** removing the template's example test would have deleted the `HouseRemindersTests` folder, which the test target needs, so that sub-step moved to T10, where `SignInFailureTests.swift` replaces it (logged in the tasks change log). Checks passed: `xcodebuild build` on the iPhone 17 simulator (iOS 26.2) succeeded with no errors or warnings, so the project builds again; `grep` finds exactly one `@main`. |
 | T6 · Set up the Firebase project (Caio) | Caio created project `house-reminders` on the Spark plan with Analytics off, registered the iOS app `CA.HouseReminders`, enabled Anonymous sign-in, and created Firestore in `southamerica-east1` in production mode. **Spec change:** the Firebase console no longer has a "Build" menu; products are grouped by category. Design §4 now says Security → Authentication and Databases & storage → Firestore. Checks passed: `GoogleService-Info.plist` is in `HouseReminders/HouseReminders/` with `BUNDLE_ID` `CA.HouseReminders` and `PROJECT_ID` `house-reminders`, and `git check-ignore` confirms it is ignored. |
+| T7 · Add the Firebase package | Claude added `firebase-ios-sdk` to `project.pbxproj`: minimum **13.2.0** (latest release), up to next major; `FirebaseAuth` and `FirebaseFirestore` linked to the app target only. **Hiccup:** the command-line resolve failed because Xcode was open and resolved the same packages at the same time (cache collisions), and `dl.google.com` downloads were slow (~180 KB/s) and timed out. Fix: let Xcode finish the resolve, then build reusing Xcode's package folder. Checks passed: `Package.resolved` pins Firebase 13.2.0 plus 12 dependencies (committed); the app builds with no errors and no warnings in our code; the test targets link no Firebase products; the app bundle contains Auth/Firestore and `GoogleService-Info.plist`, and no Analytics code (`FirebaseAnalytics` is resolved as part of the package graph but not linked). |
 
 ---
 
 ## Current status
 
 - **Specs approved:** project requirements, design and roadmap; stage 01 requirements, design and tasks.
-- **In progress:** stage 01 implementation. T1–T6 done; next is T7 (add the Firebase package).
-- **Code:** template removed; minimal entry point in place; the app builds.
+- **In progress:** stage 01 implementation. T1–T7 done; next is T8 (configure Firebase at launch).
+- **Code:** template removed; minimal entry point in place; Firebase package linked; the app builds.
 - **Git:** on branch `stage/01-firebase-setup`; specs and journal committed; not pushed yet.

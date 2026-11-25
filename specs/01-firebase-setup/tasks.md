@@ -43,7 +43,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## E. SDK
 
-- [ ] **T7 · Add the Firebase package** · Claude (fallback: Caio in Xcode) · S01-R4.1, S01-R4.2
+- [x] **T7 · Add the Firebase package** · Claude (fallback: Caio in Xcode) · S01-R4.1, S01-R4.2
   - Edit `project.pbxproj` as in [design §5](design.md#5-sdk-integration-s01-r4): package reference with "Up to Next Major" from the latest release, `FirebaseAuth` and `FirebaseFirestore` on the app target only.
   - Run `xcodebuild -resolvePackageDependencies`; commit `Package.resolved`.
   - *Verify:* resolution succeeds; Xcode opens the project without errors; the test targets link no Firebase product.
