@@ -58,7 +58,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## F. Sign-in
 
-- [ ] **T10 · `SignInFailure` with tests** · Claude · S01-R5.5, S01-R5.7, S01-R6.3
+- [x] **T10 · `SignInFailure` with tests** · Claude · S01-R5.5, S01-R5.7, S01-R6.3
   - `Domain/SignInFailure.swift`: cases, error-code constants, `message`, `fullMessage`, `debugCode`.
   - `HouseRemindersTests/SignInFailureTests.swift`: parameterized test for every row of the design table, plus an unknown error.
   - Delete the template's `HouseRemindersTests.swift` (empty `example()` test) in the same commit, so the test folder is never empty.
