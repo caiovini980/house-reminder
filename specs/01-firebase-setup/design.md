@@ -49,6 +49,7 @@ HouseReminders/HouseReminders/
     HouseRemindersApp.swift       @main, configures Firebase, owns SessionStore
     RootView.swift                switches on SessionStore.phase
   Domain/
+    ErrorCodes.swift              error domains and codes, as name → value dictionaries
     SignInFailure.swift           failure causes + pt-BR messages (pure Swift)
   Data/
     AuthService.swift             protocol AuthService
@@ -161,7 +162,8 @@ Pure Swift, built from an error's `domain` and `code`, so it can be tested witho
 
 - `fullMessage` = `"Não foi possível conectar. " + message`, for example "Não foi possível conectar. Sem internet."
 - `debugCode` = `"\(domain) \(code)"`, only for `.unexpected` (S01-R5.7).
-- The Firebase error codes are written as named constants in `SignInFailure.swift`, with a comment pointing to Firebase's `AuthErrorCode`, so the domain layer doesn't import Firebase.
+- The error domains and codes live in their own file, `Domain/ErrorCodes.swift`, as dictionaries of `code name: code value` (one per domain: `firebaseAuth`, `url`, plus a `domains` dictionary). Every place that needs a code, in `SignInFailure` and in the tests, reads it from there by name, so each number is written exactly once. A comment points to Firebase's `AuthErrorCode`, and the domain layer still doesn't import Firebase.
+- Because a dictionary lookup by a misspelled name returns `nil` instead of failing to compile, a unit test checks that every name `SignInFailure` uses exists in `ErrorCodes`.
 
 ### RootView
 
@@ -215,3 +217,4 @@ None.
 - 2026-11-25: first version.
 - 2026-11-25: design approved.
 - 2026-11-25: §4 console paths updated to the new sidebar (Security → Authentication, Databases & storage → Firestore); there is no "Build" menu anymore.
+- 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (Caio's request after T10).

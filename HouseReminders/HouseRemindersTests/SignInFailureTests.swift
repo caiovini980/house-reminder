@@ -8,56 +8,70 @@ import Testing
 @testable import HouseReminders
 
 /// S01-R6.3: each sign-in failure cause maps to its description from the S01-R5.5 table.
+/// Error codes are read from `ErrorCodes` by name, never written here as numbers.
 struct SignInFailureTests {
 
     struct Case: Sendable, CustomTestStringConvertible {
-        let domain: String
-        let code: Int
+        let domainName: String
+        let codeName: String
         let expected: SignInFailure
         let fullMessage: String
 
-        var testDescription: String { "\(domain) \(code)" }
+        var testDescription: String { "\(domainName).\(codeName)" }
     }
 
-    static let auth = "FIRAuthErrorDomain"
-    static let url = NSURLErrorDomain
+    static let noNetwork = "Não foi possível conectar. Sem internet."
+    static let anonymousDisabled = "Não foi possível conectar. Login anônimo desativado no Firebase."
+    static let tooManyRequests = "Não foi possível conectar. Muitas tentativas. Aguarde um pouco e tente de novo."
+    static let unexpected = "Não foi possível conectar. Erro inesperado."
 
     static let cases: [Case] = [
-        // No network connection
-        Case(domain: auth, code: 17020, expected: .noNetwork,
-             fullMessage: "Não foi possível conectar. Sem internet."),
-        Case(domain: url, code: NSURLErrorNotConnectedToInternet, expected: .noNetwork,
-             fullMessage: "Não foi possível conectar. Sem internet."),
-        Case(domain: url, code: NSURLErrorDataNotAllowed, expected: .noNetwork,
-             fullMessage: "Não foi possível conectar. Sem internet."),
-        Case(domain: url, code: NSURLErrorTimedOut, expected: .noNetwork,
-             fullMessage: "Não foi possível conectar. Sem internet."),
-        // Anonymous sign-in disabled in the Firebase console
-        Case(domain: auth, code: 17006, expected: .anonymousDisabled,
-             fullMessage: "Não foi possível conectar. Login anônimo desativado no Firebase."),
-        Case(domain: auth, code: 17085, expected: .anonymousDisabled,
-             fullMessage: "Não foi possível conectar. Login anônimo desativado no Firebase."),
-        // Too many attempts
-        Case(domain: auth, code: 17010, expected: .tooManyRequests,
-             fullMessage: "Não foi possível conectar. Muitas tentativas. Aguarde um pouco e tente de novo."),
-        // Anything else
-        Case(domain: auth, code: 17999, expected: .unexpected(domain: auth, code: 17999),
-             fullMessage: "Não foi possível conectar. Erro inesperado."),
-        Case(domain: "SomeOtherDomain", code: 42, expected: .unexpected(domain: "SomeOtherDomain", code: 42),
-             fullMessage: "Não foi possível conectar. Erro inesperado."),
+        Case(domainName: "firebaseAuth", codeName: "networkError", expected: .noNetwork, fullMessage: noNetwork),
+        Case(domainName: "url", codeName: "notConnectedToInternet", expected: .noNetwork, fullMessage: noNetwork),
+        Case(domainName: "url", codeName: "dataNotAllowed", expected: .noNetwork, fullMessage: noNetwork),
+        Case(domainName: "url", codeName: "timedOut", expected: .noNetwork, fullMessage: noNetwork),
+        Case(domainName: "firebaseAuth", codeName: "operationNotAllowed", expected: .anonymousDisabled, fullMessage: anonymousDisabled),
+        Case(domainName: "firebaseAuth", codeName: "adminRestrictedOperation", expected: .anonymousDisabled, fullMessage: anonymousDisabled),
+        Case(domainName: "firebaseAuth", codeName: "tooManyRequests", expected: .tooManyRequests, fullMessage: tooManyRequests),
     ]
 
-    @Test("Maps each error to its cause and message", arguments: cases)
-    func mapsErrorToMessage(_ testCase: Case) {
-        let failure = SignInFailure(domain: testCase.domain, code: testCase.code)
+    @Test("Maps each known error to its cause and message", arguments: cases)
+    func mapsKnownErrorToMessage(_ testCase: Case) throws {
+        let domain = try #require(ErrorCodes.domains[testCase.domainName])
+        let code = try #require(ErrorCodes.codes[testCase.domainName]?[testCase.codeName])
+
+        let failure = SignInFailure(domain: domain, code: code)
+
         #expect(failure == testCase.expected)
         #expect(failure.fullMessage == testCase.fullMessage)
     }
 
+    @Test("Maps any other error to unexpected")
+    func mapsUnknownErrorToUnexpected() throws {
+        // A Firebase Auth code we don't handle, and a domain we don't know.
+        let authDomain = try #require(ErrorCodes.domains["firebaseAuth"])
+        let unhandledAuth = SignInFailure(domain: authDomain, code: 0)
+        #expect(unhandledAuth == .unexpected(domain: authDomain, code: 0))
+        #expect(unhandledAuth.fullMessage == Self.unexpected)
+
+        let otherDomain = SignInFailure(domain: "SomeOtherDomain", code: 42)
+        #expect(otherDomain == .unexpected(domain: "SomeOtherDomain", code: 42))
+        #expect(otherDomain.fullMessage == Self.unexpected)
+    }
+
+    @Test("Every rule refers to a domain and code that exist in ErrorCodes")
+    func everyRuleNameExists() {
+        for rule in SignInFailure.rules {
+            #expect(ErrorCodes.domains[rule.domainName] != nil, "Unknown domain name: \(rule.domainName)")
+            #expect(ErrorCodes.codes[rule.domainName]?[rule.codeName] != nil, "Unknown code name: \(rule.domainName).\(rule.codeName)")
+        }
+    }
+
     @Test("Builds the failure from an Error value")
-    func buildsFromError() {
-        let error = NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)
-        #expect(SignInFailure(error: error) == .noNetwork)
+    func buildsFromError() throws {
+        let domain = try #require(ErrorCodes.domains["url"])
+        let code = try #require(ErrorCodes.codes["url"]?["notConnectedToInternet"])
+        #expect(SignInFailure(error: NSError(domain: domain, code: code)) == .noNetwork)
     }
 
     @Test("Shows the error code only for unexpected errors (S01-R5.7)")

@@ -8,45 +8,29 @@ import Foundation
 /// Why anonymous sign-in failed, with the pt-BR text shown to the member (S01-R5.5).
 ///
 /// Built from an error's `domain` and `code` so the domain layer and its tests
-/// don't depend on Firebase (design S01-D3).
+/// don't depend on Firebase (design S01-D3). The codes themselves live in `ErrorCodes`.
 nonisolated enum SignInFailure: Equatable, Sendable {
     case noNetwork
     case anonymousDisabled
     case tooManyRequests
     case unexpected(domain: String, code: Int)
 
-    /// Error domains and codes we recognize.
-    ///
-    /// Firebase codes mirror `AuthErrorCode` in FirebaseAuth; URL codes mirror `URLError.Code`.
-    enum Codes {
-        static let firebaseAuthDomain = "FIRAuthErrorDomain"
-        static let networkError = 17020            // AuthErrorCode.networkError
-        static let operationNotAllowed = 17006     // AuthErrorCode.operationNotAllowed
-        static let adminRestrictedOperation = 17085 // AuthErrorCode.adminRestrictedOperation
-        static let tooManyRequests = 17010         // AuthErrorCode.tooManyRequests
-
-        static let urlDomain = NSURLErrorDomain
-        static let urlNoConnection: Set<Int> = [
-            NSURLErrorNotConnectedToInternet,      // -1009
-            NSURLErrorDataNotAllowed,              // -1020
-            NSURLErrorTimedOut,                    // -1001
-        ]
-    }
+    /// Which named error code means which failure. Names refer to entries in `ErrorCodes`.
+    static let rules: [(domainName: String, codeName: String, failure: SignInFailure)] = [
+        ("firebaseAuth", "networkError", .noNetwork),
+        ("url", "notConnectedToInternet", .noNetwork),
+        ("url", "dataNotAllowed", .noNetwork),
+        ("url", "timedOut", .noNetwork),
+        ("firebaseAuth", "operationNotAllowed", .anonymousDisabled),
+        ("firebaseAuth", "adminRestrictedOperation", .anonymousDisabled),
+        ("firebaseAuth", "tooManyRequests", .tooManyRequests),
+    ]
 
     init(domain: String, code: Int) {
-        switch (domain, code) {
-        case (Codes.firebaseAuthDomain, Codes.networkError):
-            self = .noNetwork
-        case (Codes.urlDomain, let code) where Codes.urlNoConnection.contains(code):
-            self = .noNetwork
-        case (Codes.firebaseAuthDomain, Codes.operationNotAllowed),
-             (Codes.firebaseAuthDomain, Codes.adminRestrictedOperation):
-            self = .anonymousDisabled
-        case (Codes.firebaseAuthDomain, Codes.tooManyRequests):
-            self = .tooManyRequests
-        default:
-            self = .unexpected(domain: domain, code: code)
+        let rule = Self.rules.first {
+            ErrorCodes.matches(domain: domain, code: code, domainName: $0.domainName, codeName: $0.codeName)
         }
+        self = rule?.failure ?? .unexpected(domain: domain, code: code)
     }
 
     init(error: Error) {
