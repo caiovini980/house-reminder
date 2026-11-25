@@ -1,0 +1,232 @@
+# HouseReminders Project Journal
+
+A running record of every step in building HouseReminders: what we did, what we decided, and why. Newest steps go at the bottom. The specs in [`specs/`](../specs/) are the source of truth for *what* the app must do; this journal records *how we got there*.
+
+**Last updated:** 2026-11-25
+
+## Contents
+
+1. [Step 1: Discovery](#step-1-discovery-2026-11-22)
+2. [Step 2: Choosing a sync backend](#step-2-choosing-a-sync-backend-2026-11-22)
+3. [Step 3: Initial plan](#step-3-initial-plan-2026-11-22)
+4. [Step 4: Adopting Spec Driven Development](#step-4-adopting-spec-driven-development-2026-11-22)
+5. [Step 5: Project language](#step-5-project-language-2026-11-22)
+6. [Step 6: Project requirements](#step-6-project-requirements-2026-11-22)
+7. [Step 7: Project design](#step-7-project-design-2026-11-22)
+8. [Step 8: Project roadmap](#step-8-project-roadmap-2026-11-22)
+9. [Step 9: Stage 01 requirements, first draft](#step-9-stage-01-requirements-first-draft-2026-11-22)
+10. [Step 10: Stage 01 requirements, section-by-section review](#step-10-stage-01-requirements-section-by-section-review-2026-11-25)
+11. [Step 11: Stage 01 design](#step-11-stage-01-design-2026-11-25)
+12. [Step 12: Stage 01 tasks](#step-12-stage-01-tasks-2026-11-25)
+13. [Step 13: Stage 01 implementation](#step-13-stage-01-implementation-2026-11-25)
+14. [Current status](#current-status)
+
+---
+
+## Step 1: Discovery (2026-11-22)
+
+**Goal:** understand what the app should be before writing anything.
+
+**Starting point found in the repo**
+- Xcode project `HouseReminders` (iOS 26.2, SwiftUI, bundle id `CA.HouseReminders`).
+- A prototype `AppView.swift` with a hard-coded list of chores ("Lavar a louça", "Varrer a casa", "Passear com o Gru de manhã"…) and a "Deseja pegar essa tarefa?" confirmation dialog. It shares one `showGetterPopup` flag across all rows, so tapping one row can show the wrong dialog.
+- An `Example/` folder with a SwiftData "Moments" template (hexagon layout, `DataContainer`, `Moment` model).
+
+**Questions asked and answers**
+
+| Topic | Answer |
+|---|---|
+| How the two phones share data | Shared iCloud at first (later changed, see Step 2) |
+| Main chore flow | Available → **Claim** → **Complete** |
+| Do chores repeat? | Yes, each chore has a frequency |
+| What to track about who did what | History with date/time **and** a points scoreboard |
+| Notifications | None in v1 |
+| Points per chore | Every chore is worth 1 point |
+| Claimed but not done | The person can **release** it; no automatic timeout |
+| Tabs | Today / Mine / Scoreboard / Settings |
+| Scoreboard period | Week by default, with month and all-time filters |
+| Who manages chores | Both members, equally |
+| Template folder `Example/` | Remove it |
+
+## Step 2: Choosing a sync backend (2026-11-22)
+
+**Problem:** sharing data between two Apple IDs through iCloud (CloudKit) needs a paid Apple Developer Program account (US$99/year). Caio chose not to pay.
+
+**Consequences explained**
+- No CloudKit.
+- Apps installed from Xcode with a free Apple ID expire after 7 days and must be reinstalled.
+
+**Decisions**
+- **Backend:** Firebase Firestore on the free plan (real-time sync, works without a paid Apple account). Supabase was considered and rejected (less mature Swift SDK, projects pause after a week idle).
+- **Login:** Firebase anonymous auth plus a name. One member creates the "house", the other joins with a 6-character invite code. Email/password was offered; anonymous was chosen for simplicity. Known trade-off: the identity can be lost if the app is deleted.
+
+## Step 3: Initial plan (2026-11-22)
+
+A first implementation plan was written and approved, covering the Firestore data model (`houses`, `members`, `chores`, `completions`, `inviteCodes`), a rough file structure, and 7 implementation stages. It was later superseded by the spec-driven approach (Steps 4–8), which refined every part of it.
+
+## Step 4: Adopting Spec Driven Development (2026-11-22)
+
+**Decision:** no code is written without an approved spec.
+
+**Format chosen:** Requirements / Design / Tasks (Kiro style). Alternatives offered: GitHub Spec Kit, or one file per spec.
+
+**Workflow chosen:** one project-wide spec now, then **one stage spec at a time**, written right before that stage is implemented.
+
+**What was set up** in [`specs/README.md`](../specs/README.md):
+- Folder layout: `specs/00-project/` plus `specs/NN-name/` per stage, each with `requirements.md`, `design.md` and `tasks.md`.
+- Stage workflow: requirements → review → design → review → tasks → review → implement → close-out.
+- Conventions: requirement IDs (`R1.1`, stage-prefixed `S01-R1.1`), acceptance criteria in EARS format (WHEN / WHILE / IF…THEN / SHALL), spec changes before code changes, a change log in every spec, and open questions resolved before approval.
+
+## Step 5: Project language (2026-11-22)
+
+- First decision: English for everything.
+- Refined by Caio while reviewing the requirements (NFR2): **specs, code, comments and commit messages in English; UI text in Portuguese (pt-BR)**.
+
+## Step 6: Project requirements (2026-11-22)
+
+**File:** [`specs/00-project/requirements.md`](../specs/00-project/requirements.md) · **Status:** Approved
+
+**Contents**
+- Vision, users (two equal members, no admin) and a glossary (House, Chore, Available, Claim, Release, Complete, Completion, Due date).
+- **R1** Joining: name + color, create house or join with code, errors for invalid code and full house, skip onboarding on later launches, no account needed.
+- **R2** Managing chores: create, edit, delete; daily / weekly / every N days; history survives deletion; suggested chores on house creation.
+- **R3** Claim / release / complete: confirmation dialog, only one winner on simultaneous claims, only the claimer can release or complete, next due date counted from the day of completion.
+- **R4** Today and Mine tabs, changes visible to the partner within 5 seconds.
+- **R5** Scoreboard: 1 point per completion, week (starting Monday) / month / all time, history newest first.
+- **R6** Settings: invite code, members, edit own name and color, chore management.
+- **NFR1–NFR6**: iOS 26.2 + SwiftUI, language rule, Firebase free plan, members-only access, offline behavior, unit tests for date and scoreboard logic.
+- Out of scope for v1: notifications, different points per chore, assigning chores, leaving houses, account recovery, other platforms.
+
+**Open questions resolved**
+
+| Question | Decision |
+|---|---|
+| Member limit | Exactly 2 per house (R1.7, R1.8) |
+| Completing a chore early | Allowed from "Upcoming" (R3.7) |
+| Editing a chore's frequency | Recalculate from the last completion (R2.8) |
+| Member colors | Each member picks one during onboarding (R1.1, R6.3) |
+
+## Step 7: Project design (2026-11-22)
+
+**File:** [`specs/00-project/design.md`](../specs/00-project/design.md) · **Status:** Approved
+
+**Key points**
+- **Architecture:** Views → `HouseStore` (`@Observable`) → `HouseRepository` protocol (Firestore implementation for the app, in-memory one for tests and previews). Pure Swift domain layer for due dates, chore status, scoreboard and invite codes.
+- **Tech:** SwiftUI, Observation, Swift Concurrency, Firebase via SPM (`FirebaseAuth`, `FirebaseFirestore`), Swift Testing.
+- **Rules:** chore status (mine / partner / available / upcoming) is derived, never stored; completions keep a copy of the chore title; Monday-first weeks in the device time zone; invite codes skip look-alike characters (0/O, 1/I/L).
+- **Operations:** create house, join house, claim, release and complete run as Firestore transactions to prevent conflicts.
+- Security rules sketch, screen table with pt-BR labels, error messages, testing strategy, and decisions D1–D7.
+
+**Open question resolved**
+- Firestore transactions don't work offline. Decision: those actions **require a connection** and show "Sem conexão. Tente novamente quando estiver online." Browsing and editing chores still work offline. NFR5 was amended and NFR5.1 added.
+
+## Step 8: Project roadmap (2026-11-22)
+
+**File:** [`specs/00-project/tasks.md`](../specs/00-project/tasks.md) · **Status:** Approved
+
+| # | Stage |
+|---|---|
+| 01 | Firebase setup |
+| 02 | Domain |
+| 03 | Data and state |
+| 04 | Onboarding |
+| 05 | Today and Mine |
+| 06 | Settings and chores |
+| 07 | Scoreboard |
+| 08 | Security and offline |
+| 09 | Release check |
+
+Each stage lists the requirement IDs it covers.
+
+## Step 9: Stage 01 requirements, first draft (2026-11-22)
+
+**File:** [`specs/01-firebase-setup/requirements.md`](../specs/01-firebase-setup/requirements.md) · **Status:** Draft
+
+**Facts checked in the project:** Xcode 26.2; file-system-synchronized groups (new files are picked up automatically); Swift 5 mode with `MainActor` default isolation; tests already use Swift Testing; `.DS_Store` not ignored; git working tree has half-staged template moves.
+
+**Sections drafted:** S01-R1 clean project, S01-R2 entry point, S01-R3 Firebase console setup, S01-R4 SDK, S01-R5 anonymous sign-in, S01-R6 build and tests, S01-R7 delivery.
+
+**Open questions resolved**
+
+| Question | Decision |
+|---|---|
+| Commit `GoogleService-Info.plist`? | No: keep it out of git and document how to download it (S01-R4.4, S01-R4.5) |
+| Firestore location | `southamerica-east1`, São Paulo (S01-R3.4) |
+| How to close each stage in git | A branch `stage/NN-name` plus a pull request per stage (S01-R7, added to `specs/README.md`) |
+
+## Step 10: Stage 01 requirements, section-by-section review (2026-11-25)
+
+Caio asked to review the stage 01 requirements **one section at a time**.
+
+| Section | Result |
+|---|---|
+| S01-R1 Clean project | Added **S01-R1.5**: delete the template images (`Concert`, `Relax`, `Study`) and colors (`Ember`, `Ocean`, `Ruby`, `Sapphire`); keep only `AppIcon` and `AccentColor`. Member colors will use SwiftUI system colors. |
+| S01-R2 App entry point | Approved, no changes. |
+| S01-R3 Firebase project | Project named **`house-reminders`** (S01-R3.1); **Google Analytics off** (S01-R3.5). |
+| S01-R4 Firebase SDK | Approved, no changes. |
+| S01-R5 Anonymous sign-in | **S01-R5.5** changed: the error screen shows the cause after "Não foi possível conectar." (e.g. "Sem internet.", "Login anônimo desativado no Firebase.", "Muitas tentativas…", "Erro inesperado.") plus the "Tentar novamente" button. Added **S01-R5.7**: Debug builds also show the error code for unexpected errors. Approved. |
+| S01-R6 Build and tests | Added **S01-R6.3**: a unit test checks that each sign-in failure cause maps to its message from the S01-R5.5 table. |
+| S01-R7 Delivery | Approved, no changes. |
+
+This journal was created during this review (after S01-R3), at Caio's request, to keep a detailed record of each step.
+
+**Result:** all sections reviewed, no open questions. Stage 01 requirements **approved**.
+
+## Step 11: Stage 01 design (2026-11-25)
+
+**File:** [`specs/01-firebase-setup/design.md`](../specs/01-firebase-setup/design.md) · **Status:** Approved
+
+Caio asked for the whole design at once instead of section by section.
+
+**Found while designing:** the current `main` doesn't build. `AppView.swift` has a syntax error (`= false List`), and the template's `@main` lives in an untracked file. The cleanup removes both.
+
+**Main points**
+- **Order of work:** branch → clean → Firebase console + SDK → sign-in.
+- **Cleanup:** delete `Example/`, `AppView.swift`, `Models/`, and the template images and colors; `git rm` the old paths so git matches the disk; ignore `.DS_Store` and `GoogleService-Info.plist`. No project-file change is needed for this, because the target uses a synchronized folder.
+- **New files:** `App/HouseRemindersApp.swift`, `App/RootView.swift`, `Domain/SignInFailure.swift`, `Data/AuthService.swift` (+ Firebase and preview implementations), `State/SessionStore.swift`, `Views/ConnectedPlaceholderView.swift`, `HouseRemindersTests/SignInFailureTests.swift`.
+- **Console steps** for Caio written out (also going into the repo README).
+- **SDK:** Claude adds `firebase-ios-sdk` to `project.pbxproj` (Auth + Firestore only) and commits `Package.resolved`; Xcode's "Add Package Dependencies" is the fallback.
+- **Startup:** `FirebaseApp.configure()` in `App.init`, with a clear `fatalError` if the plist is missing.
+- **Sign-in:** `SessionStore` with phases `connecting` / `failed` / `signedIn`; reuses the saved user, otherwise signs in anonymously; retry goes back to `connecting`.
+- **Error mapping:** `SignInFailure` is built from the error's domain and code (no Firebase import), mapping Firebase and network error codes to the four S01-R5.5 messages. Unknown errors show their code in Debug builds.
+- **Verification:** a parameterized unit test for the mapping; manual checks for first launch, same uid after relaunch, no internet (Mac Wi-Fi off), and Anonymous disabled in the console.
+- **Decisions S01-D1 to S01-D6** recorded in the design.
+
+Caio approved the design as written.
+
+## Step 12: Stage 01 tasks (2026-11-25)
+
+**File:** [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/tasks.md) · **Status:** Approved
+
+15 tasks in 7 groups, each with an owner, the requirements it covers, and how it's verified:
+
+| Group | Tasks | Owner |
+|---|---|---|
+| A. Branch | T1 create `stage/01-firebase-setup`, commit `specs/` and `documents/` | Claude |
+| B. Cleanup | T2 template code, T3 template assets, T4 `.gitignore` | Claude |
+| C. Entry point | T5 minimal `@main` + `RootView`, so `main` builds again before Firebase | Claude |
+| D. Firebase console | T6 project, iOS app, Anonymous sign-in, Firestore, download the plist | **Caio** |
+| E. SDK | T7 Firebase package, T8 configure at launch, T9 README setup section | Claude (T7 fallback: Caio in Xcode) |
+| F. Sign-in | T10 `SignInFailure` + tests, T11 auth service, T12 `SessionStore`, T13 `RootView` states and placeholder | Claude |
+| G. Verify and deliver | T14 manual checks on the simulator, T15 pull request + roadmap/journal update | Claude + Caio |
+
+A coverage table maps every S01 criterion to its tasks.
+
+Caio approved the tasks as written. The stage 01 spec is complete, and stage 01 moved to **In progress** in the roadmap.
+
+## Step 13: Stage 01 implementation (2026-11-25)
+
+Progress on [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/tasks.md), one entry per task.
+
+| Task | Result |
+|---|---|
+| T1 · Create the stage branch | Branch `stage/01-firebase-setup` created from `main`. First commit holds only `specs/` and `documents/`; the half-staged template changes were left out of it on purpose, for T2 to clean up. |
+
+---
+
+## Current status
+
+- **Specs approved:** project requirements, design and roadmap; stage 01 requirements, design and tasks.
+- **In progress:** stage 01 implementation. T1 done; next is T2 (remove the template code).
+- **Code:** nothing written yet.
+- **Git:** on branch `stage/01-firebase-setup`; specs and journal committed; not pushed yet.
