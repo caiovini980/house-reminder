@@ -70,11 +70,13 @@ Each folder is created by this stage because this stage puts a file in it, which
 
 1. [console.firebase.google.com](https://console.firebase.google.com) → **Create a project** → name `house-reminders` → **turn off Google Analytics** → Create. The new project is on the free Spark plan.
 2. **Add app → iOS**: bundle id `CA.HouseReminders`, nickname "HouseReminders". Download `GoogleService-Info.plist`. Skip the SDK and initialization steps of the wizard, because the code does those.
-3. **Build → Authentication → Get started → Sign-in method → Anonymous → Enable**.
-4. **Build → Firestore Database → Create database** → location `southamerica-east1 (São Paulo)` → **Start in production mode**.
+3. **Security (Segurança) → Authentication → Get started → Sign-in method → Anonymous → Enable**.
+4. **Databases & storage (Bancos de dados e armazenamento) → Firestore → Create database** → location `southamerica-east1 (São Paulo)` → **Start in production mode**.
 5. Put `GoogleService-Info.plist` in `HouseReminders/HouseReminders/`, next to the `App/` folder.
 
 The same steps go in the repo `README.md` under "Setup" (S01-R4.5).
+
+The console no longer has a "Build" menu: products are grouped by category in the left sidebar under "Product categories". If a menu moves again, the console's product search finds "Authentication" and "Firestore" directly.
 
 ## 5. SDK integration (S01-R4)
 
@@ -212,3 +214,4 @@ None.
 
 - 2026-11-25: first version.
 - 2026-11-25: design approved.
+- 2026-11-25: §4 console paths updated to the new sidebar (Security → Authentication, Databases & storage → Firestore); there is no "Build" menu anymore.

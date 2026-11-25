@@ -36,7 +36,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## D. Firebase console
 
-- [ ] **T6 · Set up the Firebase project** · **Caio** · S01-R3.1–S01-R3.5
+- [x] **T6 · Set up the Firebase project** · **Caio** · S01-R3.1–S01-R3.5
   - Follow [design §4](design.md#4-firebase-console-setup-s01-r3-done-by-caio): project `house-reminders`, Analytics off, iOS app `CA.HouseReminders`, Anonymous sign-in on, Firestore in `southamerica-east1` in production mode.
   - Put `GoogleService-Info.plist` in `HouseReminders/HouseReminders/`.
   - *Verify (Caio):* the console shows the iOS app, Anonymous as "Enabled", and the Firestore database in `southamerica-east1`. *Verify (Claude):* the plist exists, its `BUNDLE_ID` is `CA.HouseReminders`, and `git check-ignore` reports it as ignored.

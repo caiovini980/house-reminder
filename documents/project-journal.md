@@ -225,12 +225,13 @@ Progress on [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/task
 | T3 · Remove the template assets | Deleted `Assets.xcassets/Images/` (`Concert`, `Relax`, `Study`) and `Assets.xcassets/Colors/` (`Ember`, `Ocean`, `Ruby`, `Sapphire`). No remaining file referenced them. Check passed: the catalog holds only `AppIcon`, `AccentColor` and `Contents.json`. |
 | T4 · Update `.gitignore` | Added `.DS_Store` and `GoogleService-Info.plist` (with a comment pointing to README › Setup). Checks passed: `git status` no longer lists any `.DS_Store`, none is tracked, and `git check-ignore` confirms the plist path is ignored before the file even exists. Group B (cleanup) is complete. |
 | T5 · Add a minimal app entry point | Added `App/HouseRemindersApp.swift` (the only `@main`) and `App/RootView.swift`, which shows `ProgressView("Conectando…")` for now. **Spec change:** removing the template's example test would have deleted the `HouseRemindersTests` folder, which the test target needs, so that sub-step moved to T10, where `SignInFailureTests.swift` replaces it (logged in the tasks change log). Checks passed: `xcodebuild build` on the iPhone 17 simulator (iOS 26.2) succeeded with no errors or warnings, so the project builds again; `grep` finds exactly one `@main`. |
+| T6 · Set up the Firebase project (Caio) | Caio created project `house-reminders` on the Spark plan with Analytics off, registered the iOS app `CA.HouseReminders`, enabled Anonymous sign-in, and created Firestore in `southamerica-east1` in production mode. **Spec change:** the Firebase console no longer has a "Build" menu; products are grouped by category. Design §4 now says Security → Authentication and Databases & storage → Firestore. Checks passed: `GoogleService-Info.plist` is in `HouseReminders/HouseReminders/` with `BUNDLE_ID` `CA.HouseReminders` and `PROJECT_ID` `house-reminders`, and `git check-ignore` confirms it is ignored. |
 
 ---
 
 ## Current status
 
 - **Specs approved:** project requirements, design and roadmap; stage 01 requirements, design and tasks.
-- **In progress:** stage 01 implementation. T1–T5 done; next is T6, **Caio's task**: set up the Firebase project in the console and download `GoogleService-Info.plist`.
+- **In progress:** stage 01 implementation. T1–T6 done; next is T7 (add the Firebase package).
 - **Code:** template removed; minimal entry point in place; the app builds.
 - **Git:** on branch `stage/01-firebase-setup`; specs and journal committed; not pushed yet.
