@@ -15,7 +15,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## B. Cleanup
 
-- [ ] **T2 · Remove the template code** · Claude · S01-R1.1, S01-R1.2, S01-R1.4
+- [x] **T2 · Remove the template code** · Claude · S01-R1.1, S01-R1.2, S01-R1.4
   - Delete `Example/`, `AppView.swift`, and `Models/` from disk.
   - `git rm` every old template path still in the index (`CustomViews/`, `Logic/`, `Tabs/`, `Models/Moment.swift`, `HouseRemindersApp.swift`, `Example/…`).
   - *Verify:* `grep -rE "Moment|DataContainer|Hexagon|TemplateView" HouseReminders/` finds nothing; `git status` shows only clean deletions (no `AM`, `RM`, or `??` template entries).

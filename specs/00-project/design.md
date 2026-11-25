@@ -44,7 +44,19 @@ HouseReminders/HouseReminders/
   GoogleService-Info.plist
 ```
 
-The `Example/` template folder and the old `AppView.swift` are deleted. The suggested chores from the old `AppView` move to `Domain/SuggestedChores.swift`.
+The `Example/` template folder and the old `AppView.swift` are deleted. The suggested chores from the old `AppView` move to `Domain/SuggestedChores.swift`. The prototype's list, saved here before `AppView.swift` was deleted in stage 01 (UI text, so in pt-BR):
+
+| Title | Frequency |
+|---|---|
+| Lavar a louça | daily |
+| Varrer a casa | weekly |
+| Passear com o Gru de manhã | daily |
+| Passear com o Gru à noite | daily |
+| Limpar banheiro | weekly |
+| Arrumar a cama | daily |
+| Lavar roupas | weekly |
+
+The frequencies are suggested defaults, to be confirmed in the stage 02 spec.
 
 ## 4. Domain model
 
@@ -198,3 +210,4 @@ None.
 - 2026-11-22: first version.
 - 2026-11-22: offline question resolved; NFR5 amended and NFR5.1 added.
 - 2026-11-22: design approved.
+- 2026-11-25: §3 now lists the prototype's suggested chores, saved before `AppView.swift` was deleted (stage 01, T2).
