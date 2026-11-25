@@ -52,7 +52,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - In `HouseRemindersApp.init`: missing-plist guard with `fatalError`, then `FirebaseApp.configure()`.
   - *Verify:* the app builds and launches on the simulator without a Firebase configuration warning in the console log; `FirebaseApp.configure()` appears once in the codebase.
 
-- [ ] **T9 · Write the README setup section** · Claude · S01-R4.5
+- [x] **T9 · Write the README setup section** · Claude · S01-R4.5
   - Repo `README.md`: what the app is, requirements (Xcode 26.2, iOS 26.2), and "Setup" with the console steps and where to put the plist.
   - *Verify:* Caio reads it and confirms the steps match what he did in T6.
 
