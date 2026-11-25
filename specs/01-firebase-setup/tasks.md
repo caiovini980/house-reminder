@@ -48,7 +48,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - Run `xcodebuild -resolvePackageDependencies`; commit `Package.resolved`.
   - *Verify:* resolution succeeds; Xcode opens the project without errors; the test targets link no Firebase product.
 
-- [ ] **T8 · Configure Firebase at launch** · Claude · S01-R4.3, S01-R4.6
+- [x] **T8 · Configure Firebase at launch** · Claude · S01-R4.3, S01-R4.6
   - In `HouseRemindersApp.init`: missing-plist guard with `fatalError`, then `FirebaseApp.configure()`.
   - *Verify:* the app builds and launches on the simulator without a Firebase configuration warning in the console log; `FirebaseApp.configure()` appears once in the codebase.
 
