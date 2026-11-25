@@ -24,7 +24,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - Delete `Assets.xcassets/Images/` and `Assets.xcassets/Colors/`.
   - *Verify:* `Assets.xcassets` holds only `AppIcon.appiconset`, `AccentColor.colorset`, and `Contents.json`.
 
-- [ ] **T4 · Update `.gitignore`** · Claude · S01-R1.3, S01-R4.4
+- [x] **T4 · Update `.gitignore`** · Claude · S01-R1.3, S01-R4.4
   - Add `.DS_Store` and `GoogleService-Info.plist`.
   - *Verify:* `git status` no longer lists `.DS_Store` files; `git ls-files | grep DS_Store` is empty.
 
