@@ -20,7 +20,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - `git rm` every old template path still in the index (`CustomViews/`, `Logic/`, `Tabs/`, `Models/Moment.swift`, `HouseRemindersApp.swift`, `Example/…`).
   - *Verify:* `grep -rE "Moment|DataContainer|Hexagon|TemplateView" HouseReminders/` finds nothing; `git status` shows only clean deletions (no `AM`, `RM`, or `??` template entries).
 
-- [ ] **T3 · Remove the template assets** · Claude · S01-R1.5
+- [x] **T3 · Remove the template assets** · Claude · S01-R1.5
   - Delete `Assets.xcassets/Images/` and `Assets.xcassets/Colors/`.
   - *Verify:* `Assets.xcassets` holds only `AppIcon.appiconset`, `AccentColor.colorset`, and `Contents.json`.
 
