@@ -1,6 +1,6 @@
 # Stage 02 Design: Domain
 
-**Status:** Draft · **Updated:** 2026-11-29 · **Implements:** [requirements.md](requirements.md) · **Follows:** [project design](../00-project/design.md)
+**Status:** Approved · **Updated:** 2026-11-29 · **Implements:** [requirements.md](requirements.md) · **Follows:** [project design](../00-project/design.md)
 
 ## 1. Overview
 
@@ -200,3 +200,4 @@ None.
 ## Change log
 
 - 2026-11-29: first version.
+- 2026-11-29: design approved.

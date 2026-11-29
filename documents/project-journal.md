@@ -21,7 +21,8 @@ A running record of every step in building HouseReminders: what we did, what we 
 13. [Step 13: Stage 01 implementation](#step-13-stage-01-implementation-2026-11-25)
 14. [Step 14: Stage 02 requirements](#step-14-stage-02-requirements-2026-11-29)
 15. [Step 15: Stage 02 design](#step-15-stage-02-design-2026-11-29)
-16. [Current status](#current-status)
+16. [Step 16: Stage 02 tasks](#step-16-stage-02-tasks-2026-11-29)
+17. [Current status](#current-status)
 
 ---
 
@@ -261,7 +262,7 @@ Written on branch `stage/02-domain`, started from `main` after the merge. Twelve
 
 ## Step 15: Stage 02 design (2026-11-29)
 
-**File:** [`specs/02-domain/design.md`](../specs/02-domain/design.md) · **Status:** Draft
+**File:** [`specs/02-domain/design.md`](../specs/02-domain/design.md) · **Status:** Approved
 
 - **Shape:** value types and pure functions; titles, day counts and invite codes check themselves when created; time, calendar and randomness are always passed in.
 - **Prototype first:** the date, title and code rules were tried in a throwaway program compiled with the app's concurrency settings. Due dates matched on every day from 2000 to 2035 in six time zones.
@@ -269,13 +270,19 @@ Written on branch `stage/02-domain`, started from `main` after the merge. Twelve
 - **Tests:** one file per rule, and each important rule is broken on purpose once to prove a test catches it.
 - **Project design aligned:** `InviteCode`, `DayCount` and `.partner(memberId)`.
 
+## Step 16: Stage 02 tasks (2026-11-29)
+
+**File:** [`specs/02-domain/tasks.md`](../specs/02-domain/tasks.md) · **Status:** Draft
+
+Twelve tasks: foundations (T1–T5), rules (T6–T8), texts (T9–T10), then checks and pull request (T11–T12). Each code task commits a rule with its tests, and lists which rules are broken on purpose to prove that a test catches it. Pushing waits for the owner, because the repository is public.
+
 ---
 
 ## Current status
 
 - **Done:** stage 01 (Firebase setup), merged to `main`.
-- **Specs approved:** stage 02 requirements.
-- **In review:** stage 02 design (`specs/02-domain/design.md`).
-- **Next:** stage 02 tasks.
+- **Specs approved:** stage 02 requirements and design.
+- **In review:** stage 02 tasks (`specs/02-domain/tasks.md`).
+- **Next:** implement stage 02, starting with T1.
 - **Code:** anonymous sign-in works; no product features yet.
 - **Git:** on branch `stage/02-domain`, not pushed.
