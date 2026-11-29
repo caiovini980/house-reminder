@@ -43,7 +43,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `ChoreStatus.swift`, `ChoreStatusTests.swift`.
   - *Break:* the order (due date before claim); due exactly now; a claim by an unknown member; claimable upcoming chores.
 
-- [ ] **T8 · Scoreboard** · S02-R7.1–S02-R7.5
+- [x] **T8 · Scoreboard** · S02-R7.1–S02-R7.5
   - `Scoreboard.swift`, `ScoreboardTests.swift`.
   - *Break:* including a period's end; excluding its start; a Sunday-first week; leaving out members with 0; the same-instant order.
 
