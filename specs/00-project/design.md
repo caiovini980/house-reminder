@@ -61,10 +61,10 @@ The frequencies were confirmed by the owner in the stage 02 spec.
 ## 4. Domain model
 
 ```swift
-struct House      { id: String; name: String; inviteCode: String; memberIds: [String] }
+struct House      { id: String; name: String; inviteCode: InviteCode; memberIds: [String] }
 struct Member     { id: String /* Firebase uid */; name: String; color: MemberColor }
 enum MemberColor  { blue, green, orange, pink, purple, teal }   // stored as its raw string
-enum Frequency    { daily, weekly, everyNDays(Int) }            // N in 1...365 (R2.2)
+enum Frequency    { daily, weekly, everyNDays(DayCount) }       // N in 1...365 (R2.2)
 struct Chore      { id; title; frequency; dueDate: Date; claimedBy: String?; claimedAt: Date?;
                     lastCompletedAt: Date?; createdBy: String; createdAt: Date }
 struct Completion { id; choreId: String; choreTitle: String; memberId: String; completedAt: Date }
@@ -89,7 +89,7 @@ All date math uses the Gregorian calendar and the device time zone, whatever cal
 | Condition | Status | Shown in |
 |---|---|---|
 | `claimedBy == me` | `.mine` | Mine tab |
-| `claimedBy == partner` | `.partner(Member)` | Today › "Com <nome>" |
+| claimed by anyone else | `.partner(memberId)` | Today › "Com <nome>" |
 | unclaimed, `dueDate <= now` | `.available` | Today › "Disponíveis" |
 | unclaimed, `dueDate > now` | `.upcoming(dueDate)` | Today › "Próximas" |
 
@@ -214,3 +214,4 @@ None.
 - 2026-11-22: design approved.
 - 2026-11-25: §3 now lists the prototype's suggested chores, saved before `AppView.swift` was deleted (stage 01, T2).
 - 2026-11-29: §3 frequencies confirmed; §5 uses the Gregorian calendar explicitly and excludes the end of a period (stage 02 spec).
+- 2026-11-29: §4 and §5 types aligned with the stage 02 design (`InviteCode`, `DayCount`, `.partner(memberId)`).

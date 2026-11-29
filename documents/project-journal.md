@@ -20,7 +20,8 @@ A running record of every step in building HouseReminders: what we did, what we 
 12. [Step 12: Stage 01 tasks](#step-12-stage-01-tasks-2026-11-25)
 13. [Step 13: Stage 01 implementation](#step-13-stage-01-implementation-2026-11-25)
 14. [Step 14: Stage 02 requirements](#step-14-stage-02-requirements-2026-11-29)
-15. [Current status](#current-status)
+15. [Step 15: Stage 02 design](#step-15-stage-02-design-2026-11-29)
+16. [Current status](#current-status)
 
 ---
 
@@ -245,7 +246,7 @@ Pull request 1 was reviewed and merged by the owner on 2026-11-29. **Stage 01 is
 
 ## Step 14: Stage 02 requirements (2026-11-29)
 
-**File:** [`specs/02-domain/requirements.md`](../specs/02-domain/requirements.md) · **Status:** Draft
+**File:** [`specs/02-domain/requirements.md`](../specs/02-domain/requirements.md) · **Status:** Approved
 
 Written on branch `stage/02-domain`, started from `main` after the merge. Twelve sections: pure domain, types, frequency, title, due date, status, scoreboard, invite code, errors, suggested chores, tests and delivery.
 
@@ -258,12 +259,23 @@ Written on branch `stage/02-domain`, started from `main` after the merge. Twelve
 
 **Corrected in the project design while writing it:** date rules name the Gregorian calendar instead of the device's current one, and a scoreboard period excludes its end, because `DateInterval.contains` includes it and would count a Monday-midnight completion in two weeks. Both this and a third problem were confirmed by running them: adding one day to the start of a day without midnight (São Paulo, 2018-11-04) gives 01:00, so due dates are now always moved to the start of the day.
 
+## Step 15: Stage 02 design (2026-11-29)
+
+**File:** [`specs/02-domain/design.md`](../specs/02-domain/design.md) · **Status:** Draft
+
+- **Shape:** value types and pure functions; titles, day counts and invite codes check themselves when created; time, calendar and randomness are always passed in.
+- **Prototype first:** the date, title and code rules were tried in a throwaway program compiled with the app's concurrency settings. Due dates matched on every day from 2000 to 2035 in six time zones.
+- **Found by the prototype:** a title made only of invisible characters would have been accepted (S02-R4.2 now rejects it), and counting across the day Samoa skipped in 2011 is wrong (accepted, S02-D5).
+- **Tests:** one file per rule, and each important rule is broken on purpose once to prove a test catches it.
+- **Project design aligned:** `InviteCode`, `DayCount` and `.partner(memberId)`.
+
 ---
 
 ## Current status
 
 - **Done:** stage 01 (Firebase setup), merged to `main`.
-- **In review:** stage 02 requirements (`specs/02-domain/requirements.md`).
-- **Next:** stage 02 design.
+- **Specs approved:** stage 02 requirements.
+- **In review:** stage 02 design (`specs/02-domain/design.md`).
+- **Next:** stage 02 tasks.
 - **Code:** anonymous sign-in works; no product features yet.
 - **Git:** on branch `stage/02-domain`, not pushed.

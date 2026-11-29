@@ -1,6 +1,6 @@
 # Stage 02 Requirements: Domain
 
-**Status:** Draft · **Updated:** 2026-11-29 · **Refines:** R1.2, R1.7, R1.9, R2.2, R2.5–R2.9, R3.6–R3.8, R5.1–R5.5, NFR2, NFR6 ([project requirements](../00-project/requirements.md))
+**Status:** Approved · **Updated:** 2026-11-29 · **Refines:** R1.2, R1.7, R1.9, R2.2, R2.5–R2.9, R3.6–R3.8, R5.1–R5.5, NFR2, NFR6 ([project requirements](../00-project/requirements.md))
 
 ## Goal
 
@@ -40,7 +40,7 @@ Put every rule that has a right answer into pure Swift, fully unit-tested, befor
 ### S02-R4. Chore title (R2.9)
 
 - **S02-R4.1** Spaces and line breaks around a title SHALL be removed.
-- **S02-R4.2** IF the resulting title is empty, THEN it SHALL be rejected with "Digite um nome para a tarefa."
+- **S02-R4.2** IF the resulting title is empty or has only invisible characters, THEN it SHALL be rejected with "Digite um nome para a tarefa."
 - **S02-R4.3** IF the resulting title has more than 60 characters, as the member sees them (an emoji or accented letter counts as one), THEN it SHALL be rejected with "Use no máximo 60 caracteres."
 - **S02-R4.4** Two chores MAY have the same title.
 
@@ -122,3 +122,5 @@ None.
 ## Change log
 
 - 2026-11-29: first version, with the owner's decisions on dog-walk titles, suggested frequencies, title rules and house name.
+- 2026-11-29: requirements approved.
+- 2026-11-29: S02-R4.2 also rejects titles made only of invisible characters, found while designing.
