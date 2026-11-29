@@ -88,7 +88,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - `.env`, `.env.example`, ignore rules, `scripts/setup-env.sh`, `Base.xcconfig`; neutral wording in the docs.
   - *Verify:* git ignores `.env` and `Local.xcconfig`; the build gets the team id from `.env` and the simulator build works without it; no `.env` value remains in the docs.
 
-- [ ] **T15 · Open the pull request** · Claude · S01-R7.1, S01-R7.2
+- [x] **T15 · Open the pull request** · Claude · S01-R7.1, S01-R7.2
   - Push the branch; open a PR to `main` titled "Stage 01: Firebase setup" with a checklist of every S01 criterion and how it was verified.
   - Update the roadmap (`00-project/tasks.md`, stage 01 → `Done` once merged) and the project journal.
   - *Verify:* the PR is open on GitHub and its checklist covers S01-R1.1 to S01-R8.4.
