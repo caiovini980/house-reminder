@@ -25,7 +25,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `Frequency.swift` (with `DayCount`), `FrequencyTests.swift`.
   - *Break:* each end of 1–365; the weekly interval.
 
-- [ ] **T4 · Invite code** · S02-R8.1–S02-R8.3
+- [x] **T4 · Invite code** · S02-R8.1–S02-R8.3
   - `InviteCode.swift`, `InviteCodeTests.swift`.
   - *Break:* the length; one look-alike letter added to the alphabet; uppercasing.
 
