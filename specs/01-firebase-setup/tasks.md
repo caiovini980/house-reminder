@@ -79,7 +79,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
 
 ## G. Verification and delivery
 
-- [ ] **T14 · Manual checks on the simulator** · Claude + Caio · S01-R5.1–S01-R5.6, S01-R6.1, S01-R6.2
+- [x] **T14 · Manual checks on the simulator** · Claude + Caio · S01-R5.1–S01-R5.6, S01-R6.1, S01-R6.2
   - Run every check in [design §8](design.md#8-manual-verification): first launch, same uid after relaunch, no internet (Mac Wi-Fi off), Anonymous disabled in the console (Caio toggles it).
   - Run `xcodebuild test` one last time.
   - *Verify:* each check's expected result is observed; record the outcome for the PR.
