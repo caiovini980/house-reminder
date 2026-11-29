@@ -29,7 +29,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `InviteCode.swift`, `InviteCodeTests.swift`.
   - *Break:* the length; one look-alike letter added to the alphabet; uppercasing.
 
-- [ ] **T5 · Models** · S02-R1.2, S02-R2.1–S02-R2.5
+- [x] **T5 · Models** · S02-R1.2, S02-R2.1–S02-R2.5
   - `House.swift`, `Member.swift`, `Chore.swift`, `Completion.swift`, `ModelTests.swift`.
   - *Break:* the member limit; the house name; one stored color name.
 
