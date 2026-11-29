@@ -39,7 +39,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `DueDateCalculator.swift`, `DueDateCalculatorTests.swift`.
   - *Break:* the outer `startOfDay`; calendar days replaced by 24-hour blocks; an edited frequency counting from today instead of the last completion; the never-completed case.
 
-- [ ] **T7 · Chore status** · S02-R6.1–S02-R6.3
+- [x] **T7 · Chore status** · S02-R6.1–S02-R6.3
   - `ChoreStatus.swift`, `ChoreStatusTests.swift`.
   - *Break:* the order (due date before claim); due exactly now; a claim by an unknown member; claimable upcoming chores.
 

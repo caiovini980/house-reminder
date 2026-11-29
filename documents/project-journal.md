@@ -289,6 +289,7 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 | T4 · Invite code | Added `InviteCode.swift`, `InviteCodeTests.swift`. 66 test runs pass, no warnings in our code. Breaks caught: 3 of 3. |
 | T5 · Models | Added `House.swift`, `Member.swift`, `Chore.swift`, `Completion.swift`, `ModelTests.swift`. 71 test runs pass, no warnings in our code. Breaks caught: 3 of 3. |
 | T6 · Due date | Added `DueDateCalculator.swift`, `DueDateCalculatorTests.swift`. 83 test runs pass, no warnings in our code. Breaks caught: 4 of 4. |
+| T7 · Chore status | Added `ChoreStatus.swift`, `ChoreStatusTests.swift`. 88 test runs pass, no warnings in our code. Breaks caught: 4 of 4. |
 <!-- stage-02-rows -->
 
 ---
