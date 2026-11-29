@@ -66,3 +66,9 @@ fastlane/test_output
 
 ## Firebase config (download it from the Firebase console, see README › Setup)
 GoogleService-Info.plist
+
+## Local configuration with personal data (see README › Setup)
+.env
+.env.*
+!.env.example
+HouseReminders/Config/Local.xcconfig

@@ -50,8 +50,8 @@ The `Example/` template folder and the old `AppView.swift` are deleted. The sugg
 |---|---|
 | Lavar a louça | daily |
 | Varrer a casa | weekly |
-| Passear com o Gru de manhã | daily |
-| Passear com o Gru à noite | daily |
+| Passear com o cachorro de manhã | daily |
+| Passear com o cachorro à noite | daily |
 | Limpar banheiro | weekly |
 | Arrumar a cama | daily |
 | Lavar roupas | weekly |

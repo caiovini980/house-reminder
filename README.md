@@ -17,11 +17,11 @@ The Firebase config file `GoogleService-Info.plist` is **not in git**. Each deve
 
 ### 1. Firebase project (once)
 
-If the `house-reminders` project already exists, skip to step 2.
+If the `<your-project-id>` project already exists, skip to step 2.
 
 In the [Firebase console](https://console.firebase.google.com):
 
-1. **Create a project** named `house-reminders`. Turn **off** Google Analytics.
+1. **Create a project** named `<your-project-id>`. Turn **off** Google Analytics.
 2. **Add app → iOS** with bundle id `CA.HouseReminders`. Skip the wizard's SDK and code steps; the project already does them.
 3. In the left sidebar, **Security → Authentication → Get started → Sign-in method → Anonymous → Enable → Save**.
 4. In the left sidebar, **Databases & storage → Firestore → Create database**:
@@ -47,7 +47,25 @@ Xcode picks it up automatically; there's no need to add it to the project by han
 
 If the file is missing, the app stops at launch with "GoogleService-Info.plist is missing. See README › Setup."
 
-### 3. Open and run
+### 3. Create `.env`
+
+Personal values stay out of git, in a `.env` file at the repo root:
+
+1. Copy the template, then fill in your values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Generate the Xcode configuration. Run this again whenever you change `.env`:
+
+   ```bash
+   scripts/setup-env.sh
+   ```
+
+Set your team in `.env`, not in Xcode's Signing & Capabilities tab, which would write it back into the project file. The simulator works without this step; running on an iPhone needs it.
+
+### 4. Open and run
 
 1. Open `HouseReminders/HouseReminders.xcodeproj` in Xcode.
 2. Wait for Xcode to resolve the Swift packages (Firebase). The first time this can take several minutes. Versions are pinned in `Package.resolved`.

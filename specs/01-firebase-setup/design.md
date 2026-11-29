@@ -8,7 +8,7 @@ Stage 01 does four things, in this order:
 
 1. **Branch:** start `stage/01-firebase-setup` from `main`.
 2. **Clean:** remove the template and fix the git working tree.
-3. **Connect:** Caio sets up the Firebase console; the SDK is added and configured.
+3. **Connect:** the owner sets up the Firebase console; the SDK is added and configured.
 4. **Sign in:** a small session layer signs in anonymously and `RootView` shows its state.
 
 ```
@@ -67,9 +67,9 @@ HouseRemindersTests/
 
 Each folder is created by this stage because this stage puts a file in it, which fits S01-R2.3.
 
-## 4. Firebase console setup (S01-R3, done by Caio)
+## 4. Firebase console setup (S01-R3, done by the owner)
 
-1. [console.firebase.google.com](https://console.firebase.google.com) → **Create a project** → name `house-reminders` → **turn off Google Analytics** → Create. The new project is on the free Spark plan.
+1. [console.firebase.google.com](https://console.firebase.google.com) → **Create a project** → name `<your-project-id>` → **turn off Google Analytics** → Create. The new project is on the free Spark plan.
 2. **Add app → iOS**: bundle id `CA.HouseReminders`, nickname "HouseReminders". Download `GoogleService-Info.plist`. Skip the SDK and initialization steps of the wizard, because the code does those.
 3. **Security (Segurança) → Authentication → Get started → Sign-in method → Anonymous → Enable**.
 4. **Databases & storage (Bancos de dados e armazenamento) → Firestore → Create database** → location `southamerica-east1 (São Paulo)` → **Start in production mode**.
@@ -89,7 +89,7 @@ The console no longer has a "Build" menu: products are grouped by category in th
 - two `XCSwiftPackageProductDependency` entries in the app target's `packageProductDependencies`,
 - two `PBXBuildFile` entries in the app's Frameworks build phase.
 
-Then `xcodebuild -resolvePackageDependencies` creates `Package.resolved`, which is committed so both machines get the same versions. If the edit can't be resolved cleanly, the fallback is Caio adding the package in Xcode (**File → Add Package Dependencies…**) with the same rule and products.
+Then `xcodebuild -resolvePackageDependencies` creates `Package.resolved`, which is committed so both machines get the same versions. If the edit can't be resolved cleanly, the fallback is the owner adding the package in Xcode (**File → Add Package Dependencies…**) with the same rule and products.
 
 **Plist in the bundle (S01-R4.3):** the synchronized group adds any file in `HouseReminders/HouseReminders/` to the app's resources automatically, so dropping the plist there is enough.
 
@@ -205,6 +205,18 @@ Unit tests are hosted in the app, so launching it for tests would sign in for re
 - Commits follow the task list (one per task or small group of tasks).
 - PR to `main` with a checklist of every S01 criterion and how it was verified (§7, §8).
 
+## Local configuration (S01-R8)
+
+| Piece | In git? | Role |
+|---|---|---|
+| `.env` | No | `OWNER_NAME`, `DOG_NAME`, `FIREBASE_PROJECT_ID`, `APPLE_TEAM_ID` |
+| `.env.example` | Yes | The same keys with placeholders |
+| `scripts/setup-env.sh` | Yes | Reads `.env` (as text, never executed), checks that `GoogleService-Info.plist` belongs to `FIREBASE_PROJECT_ID`, and writes `Local.xcconfig` |
+| `HouseReminders/Config/Local.xcconfig` | No | Generated: `DEVELOPMENT_TEAM` |
+| `HouseReminders/Config/Base.xcconfig` | Yes | Base configuration of the project; optionally includes `Local.xcconfig` |
+
+An iPhone app can't read `.env` at run time, and anything it shows ships inside the app. So `.env` keeps values out of git; it doesn't hide them from someone who has the app. How the suggested chores get the dog's name from `DOG_NAME` is decided in the stage 02 spec.
+
 ## 10. Decisions
 
 | # | Decision | Why |
@@ -225,8 +237,9 @@ None.
 - 2026-11-25: first version.
 - 2026-11-25: design approved.
 - 2026-11-25: §4 console paths updated to the new sidebar (Security → Authentication, Databases & storage → Firestore); there is no "Build" menu anymore.
-- 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (Caio's request after T10).
+- 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (the owner's request after T10).
 - 2026-11-29: §6 `SessionStore` table gained the repeated-call, concurrent-call and cancellation rows (stage 01, T12).
 - 2026-11-29: a cancelled sign-in is now shown to the member as `.cancelled`, replacing the earlier "stays `.connecting`" row (§6).
 - 2026-11-29: §6 "Test runs" added: unit test runs never sign in to the real Firebase project (stage 01, T13).
-- 2026-11-29: §6 `RootView`: a cancelled sign-in shows a warning icon instead of the Wi-Fi one (Caio's request after T13).
+- 2026-11-29: §6 `RootView`: a cancelled sign-in shows a warning icon instead of the Wi-Fi one (the owner's request after T13).
+- 2026-11-29: added "Local configuration" (S01-R8).

@@ -1,0 +1,3 @@
+// Project-wide build settings. Local.xcconfig is git-ignored and written by
+// scripts/setup-env.sh from .env; without it, only device signing is affected.
+#include? "Local.xcconfig"
