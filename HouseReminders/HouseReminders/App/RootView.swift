@@ -26,9 +26,13 @@ struct RootView: View {
         }
     }
 
+    private func icon(for failure: SignInFailure) -> String {
+        failure == .cancelled ? "exclamationmark.triangle" : "wifi.exclamationmark"
+    }
+
     private func failureView(_ failure: SignInFailure) -> some View {
         ContentUnavailableView {
-            Label("Não foi possível conectar.", systemImage: "wifi.exclamationmark")
+            Label("Não foi possível conectar.", systemImage: icon(for: failure))
         } description: {
             Text(failure.message)
             #if DEBUG

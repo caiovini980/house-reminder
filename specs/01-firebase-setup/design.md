@@ -178,7 +178,7 @@ Unit tests are hosted in the app, so launching it for tests would sign in for re
 | Phase | Shows |
 |---|---|
 | `.connecting` | `ProgressView("Conectando…")` (S01-R5.4) |
-| `.failed(f)` | `ContentUnavailableView` with a `wifi.exclamationmark` icon, `f.fullMessage`, and a `"Tentar novamente"` button that calls `retry()`. `#if DEBUG`: when the failure is `.unexpected`, a caption with `f.debugCode` (S01-R5.5, S01-R5.7) |
+| `.failed(f)` | `ContentUnavailableView` with a `wifi.exclamationmark` icon (`exclamationmark.triangle` for `.cancelled`), `f.fullMessage`, and a `"Tentar novamente"` button that calls `retry()`. `#if DEBUG`: when the failure is `.unexpected`, a caption with `f.debugCode` (S01-R5.5, S01-R5.7) |
 | `.signedIn(uid)` | `ConnectedPlaceholderView`: a checkmark icon and "Conectado". `#if DEBUG`: the uid in a monospaced, selectable caption (S01-R5.6) |
 
 `#Preview`s use `PreviewAuthService` for each state: connecting (never returns), signed in, and each failure cause.
@@ -229,3 +229,4 @@ None.
 - 2026-11-29: §6 `SessionStore` table gained the repeated-call, concurrent-call and cancellation rows (stage 01, T12).
 - 2026-11-29: a cancelled sign-in is now shown to the member as `.cancelled`, replacing the earlier "stays `.connecting`" row (§6).
 - 2026-11-29: §6 "Test runs" added: unit test runs never sign in to the real Firebase project (stage 01, T13).
+- 2026-11-29: §6 `RootView`: a cancelled sign-in shows a warning icon instead of the Wi-Fi one (Caio's request after T13).
