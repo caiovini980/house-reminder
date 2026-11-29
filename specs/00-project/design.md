@@ -56,15 +56,15 @@ The `Example/` template folder and the old `AppView.swift` are deleted. The sugg
 | Arrumar a cama | daily |
 | Lavar roupas | weekly |
 
-The frequencies are suggested defaults, to be confirmed in the stage 02 spec.
+The frequencies were confirmed by the owner in the stage 02 spec.
 
 ## 4. Domain model
 
 ```swift
-struct House      { id: String; name: String; inviteCode: String; memberIds: [String] }
+struct House      { id: String; name: String; inviteCode: InviteCode; memberIds: [String] }
 struct Member     { id: String /* Firebase uid */; name: String; color: MemberColor }
 enum MemberColor  { blue, green, orange, pink, purple, teal }   // stored as its raw string
-enum Frequency    { daily, weekly, everyNDays(Int) }            // N in 1...365 (R2.2)
+enum Frequency    { daily, weekly, everyNDays(DayCount) }       // N in 1...365 (R2.2)
 struct Chore      { id; title; frequency; dueDate: Date; claimedBy: String?; claimedAt: Date?;
                     lastCompletedAt: Date?; createdBy: String; createdAt: Date }
 struct Completion { id; choreId: String; choreTitle: String; memberId: String; completedAt: Date }
@@ -75,7 +75,9 @@ struct Completion { id; choreId: String; choreTitle: String; memberId: String; c
 
 ## 5. Domain rules
 
-All date math uses `Calendar.current` and the device time zone.
+The result of adding days is always moved to the start of that day: adding a day to a day without midnight would otherwise give 01:00.
+
+All date math uses the Gregorian calendar and the device time zone, whatever calendar the device is set to.
 
 **Due date** (`DueDateCalculator`)
 - New chore: `dueDate = startOfDay(now)` → available immediately (R2.7).
@@ -87,14 +89,14 @@ All date math uses `Calendar.current` and the device time zone.
 | Condition | Status | Shown in |
 |---|---|---|
 | `claimedBy == me` | `.mine` | Mine tab |
-| `claimedBy == partner` | `.partner(Member)` | Today › "Com <nome>" |
+| claimed by anyone else | `.partner(memberId)` | Today › "Com <nome>" |
 | unclaimed, `dueDate <= now` | `.available` | Today › "Disponíveis" |
 | unclaimed, `dueDate > now` | `.upcoming(dueDate)` | Today › "Próximas" |
 
 A claimed chore keeps its status until released or completed, whatever its due date (R3.8).
 
 **Scoreboard** (`Scoreboard`)
-- Periods (R5.3): `.week` uses a calendar copy with `firstWeekday = 2` (Monday, R5.4) and `dateInterval(of: .weekOfYear, for: now)`; `.month` uses `dateInterval(of: .month, for: now)`; `.allTime` has no bounds.
+- Periods (R5.3): `.week` uses a calendar copy with `firstWeekday = 2` (Monday, R5.4) and `dateInterval(of: .weekOfYear, for: now)`; `.month` uses `dateInterval(of: .month, for: now)`; `.allTime` has no bounds. The end of a period is excluded (`DateInterval.contains` would include it).
 - Points per member = number of completions in the period (R5.1, R5.2). Both members always appear, even with 0.
 - History = completions in the period sorted by `completedAt` descending (R5.5).
 
@@ -211,3 +213,5 @@ None.
 - 2026-11-22: offline question resolved; NFR5 amended and NFR5.1 added.
 - 2026-11-22: design approved.
 - 2026-11-25: §3 now lists the prototype's suggested chores, saved before `AppView.swift` was deleted (stage 01, T2).
+- 2026-11-29: §3 frequencies confirmed; §5 uses the Gregorian calendar explicitly and excludes the end of a period (stage 02 spec).
+- 2026-11-29: §4 and §5 types aligned with the stage 02 design (`InviteCode`, `DayCount`, `.partner(memberId)`).

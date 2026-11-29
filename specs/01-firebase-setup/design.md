@@ -215,7 +215,7 @@ Unit tests are hosted in the app, so launching it for tests would sign in for re
 | `HouseReminders/Config/Local.xcconfig` | No | Generated: `DEVELOPMENT_TEAM` |
 | `HouseReminders/Config/Base.xcconfig` | Yes | Base configuration of the project; optionally includes `Local.xcconfig` |
 
-An iPhone app can't read `.env` at run time, and anything it shows ships inside the app. So `.env` keeps values out of git; it doesn't hide them from someone who has the app. How the suggested chores get the dog's name from `DOG_NAME` is decided in the stage 02 spec.
+An iPhone app can't read `.env` at run time, and anything it shows ships inside the app. So `.env` keeps values out of git; it doesn't hide them from someone who has the app. The suggested chores say "o cachorro" (stage 02 spec), so nothing reads `DOG_NAME`.
 
 ## 10. Decisions
 
@@ -243,3 +243,4 @@ None.
 - 2026-11-29: §6 "Test runs" added: unit test runs never sign in to the real Firebase project (stage 01, T13).
 - 2026-11-29: §6 `RootView`: a cancelled sign-in shows a warning icon instead of the Wi-Fi one (the owner's request after T13).
 - 2026-11-29: added "Local configuration" (S01-R8).
+- 2026-11-29: suggested chores don't use `DOG_NAME` (decided in the stage 02 spec).
