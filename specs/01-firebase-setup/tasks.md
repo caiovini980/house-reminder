@@ -68,7 +68,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - `Data/AuthService.swift` (protocol), `Data/FirebaseAuthService.swift`, `Data/PreviewAuthService.swift`.
   - *Verify:* builds; `FirebaseAuth` is imported only in `FirebaseAuthService.swift` and `HouseRemindersApp.swift`.
 
-- [ ] **T12 · `SessionStore`** · Claude · S01-R5.1, S01-R5.2, S01-R5.5
+- [x] **T12 · `SessionStore`** · Claude · S01-R5.1, S01-R5.2, S01-R5.5
   - `State/SessionStore.swift` with `start()` and `retry()` as in the design's behavior table.
   - *Verify:* builds; previews in T13 exercise each phase.
 

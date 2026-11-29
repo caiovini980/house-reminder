@@ -7,7 +7,7 @@ import FirebaseCore
 import SwiftUI
 
 /// App entry point. Configures Firebase before anything else touches it.
-/// The session (anonymous sign-in) is added in T12.
+/// The session (anonymous sign-in) is connected in T13.
 @main
 struct HouseRemindersApp: App {
     init() {

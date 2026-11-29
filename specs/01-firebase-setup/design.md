@@ -146,6 +146,9 @@ protocol AuthService {
 | `currentUserId == nil` | `.connecting` → `signInAnonymously()` → `.signedIn(uid)` | S01-R5.1, S01-R5.4 |
 | Sign-in throws | `.failed(SignInFailure(error))` | S01-R5.5 |
 | Retry tapped | back to `.connecting`, sign in again; the button is not shown while connecting, so double taps can't start two sign-ins | S01-R5.5 |
+| `start()` called again after it finished, or `retry()` outside `.failed` | ignored | S01-R5.2 |
+| A call while sign-in is already running | ignored, so two anonymous users can't be created | S01-R5.2 |
+| Sign-in cancelled (the view went away) | stays `.connecting`, so `start()` can run again; not shown as an error | S01-R5.1 |
 
 `RootView` calls `start()` from `.task`, so it runs once when the view appears. In stage 03/04, `HouseStore` takes the uid from `SessionStore` and adds the onboarding/ready phases described in the project design.
 
@@ -218,3 +221,4 @@ None.
 - 2026-11-25: design approved.
 - 2026-11-25: §4 console paths updated to the new sidebar (Security → Authentication, Databases & storage → Firestore); there is no "Build" menu anymore.
 - 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (Caio's request after T10).
+- 2026-11-29: §6 `SessionStore` table gained the repeated-call, concurrent-call and cancellation rows (stage 01, T12).
