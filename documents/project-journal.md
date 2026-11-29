@@ -283,6 +283,7 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 
 | Task | Result |
 |---|---|
+| T1 · Calendar and fixed test dates | Added `AppCalendar.swift`, `AppCalendarTests.swift`, `TestDates.swift`. 17 test runs pass, no warnings in our code. Breaks caught: 2 of 2. |
 <!-- stage-02-rows -->
 
 ---

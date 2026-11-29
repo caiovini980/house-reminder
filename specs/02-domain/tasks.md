@@ -13,7 +13,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 ## A. Foundations
 
-- [ ] **T1 · Calendar and fixed test dates** · S02-R1.3, S02-R1.4, S02-R11.2
+- [x] **T1 · Calendar and fixed test dates** · S02-R1.3, S02-R1.4, S02-R11.2
   - `AppCalendar.swift`, `AppCalendarTests.swift`, `TestDates.swift`.
   - *Break:* Monday as the first weekday; the given time zone.
 
