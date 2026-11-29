@@ -17,7 +17,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `AppCalendar.swift`, `AppCalendarTests.swift`, `TestDates.swift`.
   - *Break:* Monday as the first weekday; the given time zone.
 
-- [ ] **T2 · Chore title** · S02-R4.1–S02-R4.4
+- [x] **T2 · Chore title** · S02-R4.1–S02-R4.4
   - `ChoreTitle.swift`, `ChoreTitleTests.swift`.
   - *Break:* trimming; the 60 limit (59 and 61); the invisible-characters rule; one message.
 
