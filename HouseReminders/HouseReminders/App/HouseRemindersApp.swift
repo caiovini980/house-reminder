@@ -7,16 +7,18 @@ import FirebaseCore
 import SwiftUI
 
 /// App entry point. Configures Firebase before anything else touches it.
-/// The session (anonymous sign-in) is connected in T13.
 @main
 struct HouseRemindersApp: App {
+    @State private var session: SessionStore
+
     init() {
         Self.configureFirebase()
+        _session = State(initialValue: SessionStore(auth: Self.makeAuthService()))
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(session: session)
         }
     }
 
@@ -29,5 +31,16 @@ struct HouseRemindersApp: App {
             fatalError("GoogleService-Info.plist is missing. See README › Setup.")
         }
         FirebaseApp.configure()
+    }
+
+    /// Unit tests are hosted in the app, so they get a fake that never signs in.
+    /// Otherwise each run could leave an anonymous user in the real Firebase project.
+    private static func makeAuthService() -> any AuthService {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+            return PreviewAuthService(behavior: .hangs)
+        }
+        #endif
+        return FirebaseAuthService()
     }
 }

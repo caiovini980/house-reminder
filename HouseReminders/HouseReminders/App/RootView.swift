@@ -5,14 +5,57 @@
 
 import SwiftUI
 
-/// The app's only scene content. For now it shows a static connecting state;
-/// T13 makes it switch on the session phase.
+/// The app's only scene content: shows how far sign-in has got.
 struct RootView: View {
+    let session: SessionStore
+
     var body: some View {
-        ProgressView("Conectando…")
+        content
+            .task { await session.start() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch session.phase {
+        case .connecting:
+            ProgressView("Conectando…")
+        case let .failed(failure):
+            failureView(failure)
+        case let .signedIn(uid):
+            ConnectedPlaceholderView(uid: uid)
+        }
+    }
+
+    private func failureView(_ failure: SignInFailure) -> some View {
+        ContentUnavailableView {
+            Label("Não foi possível conectar.", systemImage: "wifi.exclamationmark")
+        } description: {
+            Text(failure.message)
+            #if DEBUG
+            if let debugCode = failure.debugCode {
+                Text(debugCode)
+                    .font(.caption.monospaced())
+            }
+            #endif
+        } actions: {
+            Button("Tentar novamente") {
+                Task { await session.retry() }
+            }
+            .buttonStyle(.borderedProminent)
+        }
     }
 }
 
-#Preview {
-    RootView()
+#if DEBUG
+private func rootPreview(_ behavior: PreviewAuthService.Behavior) -> some View {
+    RootView(session: SessionStore(auth: PreviewAuthService(behavior: behavior)))
 }
+
+#Preview("Conectando") { rootPreview(.hangs) }
+#Preview("Conectado") { rootPreview(.alreadySignedIn(uid: "preview-uid")) }
+#Preview("Sem internet") { rootPreview(.fails(domainName: "firebaseAuth", codeName: "networkError")) }
+#Preview("Anônimo desativado") { rootPreview(.fails(domainName: "firebaseAuth", codeName: "operationNotAllowed")) }
+#Preview("Muitas tentativas") { rootPreview(.fails(domainName: "firebaseAuth", codeName: "tooManyRequests")) }
+#Preview("Cancelado") { rootPreview(.fails(domainName: "url", codeName: "cancelled")) }
+#Preview("Erro inesperado") { rootPreview(.failsUnexpectedly) }
+#endif

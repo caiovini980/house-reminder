@@ -72,7 +72,7 @@ Tasks run in order. Each one names who does it, the requirements it covers, and 
   - `State/SessionStore.swift` with `start()` and `retry()` as in the design's behavior table.
   - *Verify:* builds; previews in T13 exercise each phase.
 
-- [ ] **T13 · `RootView` states and placeholder screen** · Claude · S01-R5.4–S01-R5.7
+- [x] **T13 · `RootView` states and placeholder screen** · Claude · S01-R5.4–S01-R5.7
   - `RootView` switches on `phase`; failure view with message, retry button and Debug code; `Views/ConnectedPlaceholderView.swift` with "Conectado" and Debug uid.
   - `#Preview`s for connecting, signed in, and each failure cause.
   - *Verify:* every preview renders with the expected pt-BR text.

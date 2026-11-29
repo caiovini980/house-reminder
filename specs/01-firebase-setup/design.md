@@ -169,6 +169,10 @@ Pure Swift, built from an error's `domain` and `code`, so it can be tested witho
 - The error domains and codes live in their own file, `Domain/ErrorCodes.swift`, as dictionaries of `code name: code value` (one per domain: `firebaseAuth`, `url`, plus a `domains` dictionary). Every place that needs a code, in `SignInFailure` and in the tests, reads it from there by name, so each number is written exactly once. A comment points to Firebase's `AuthErrorCode`, and the domain layer still doesn't import Firebase.
 - Because a dictionary lookup by a misspelled name returns `nil` instead of failing to compile, a unit test checks that every name `SignInFailure` uses exists in `ErrorCodes`.
 
+### Test runs
+
+Unit tests are hosted in the app, so launching it for tests would sign in for real and leave an anonymous user in Firebase on every fresh simulator. In Debug builds, when the `XCTestConfigurationFilePath` environment variable is set (a unit test run), `HouseRemindersApp` gives `SessionStore` a `PreviewAuthService` that never finishes. UI tests launch the app as a separate process, so this doesn't cover them.
+
 ### RootView
 
 | Phase | Shows |
@@ -224,3 +228,4 @@ None.
 - 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (Caio's request after T10).
 - 2026-11-29: §6 `SessionStore` table gained the repeated-call, concurrent-call and cancellation rows (stage 01, T12).
 - 2026-11-29: a cancelled sign-in is now shown to the member as `.cancelled`, replacing the earlier "stays `.connecting`" row (§6).
+- 2026-11-29: §6 "Test runs" added: unit test runs never sign in to the real Firebase project (stage 01, T13).
