@@ -35,7 +35,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 ## B. Rules
 
-- [ ] **T6 · Due date** · S02-R5.1–S02-R5.4
+- [x] **T6 · Due date** · S02-R5.1–S02-R5.4
   - `DueDateCalculator.swift`, `DueDateCalculatorTests.swift`.
   - *Break:* the outer `startOfDay`; calendar days replaced by 24-hour blocks; an edited frequency counting from today instead of the last completion; the never-completed case.
 
