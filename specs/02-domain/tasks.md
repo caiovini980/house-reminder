@@ -1,6 +1,6 @@
 # Stage 02 Tasks: Domain
 
-**Status:** Draft · **Updated:** 2026-11-29 · **Implements:** [design.md](design.md)
+**Status:** Approved · **Updated:** 2026-11-29 · **Implements:** [design.md](design.md)
 
 Tasks run in order, one commit each on `stage/02-domain` (already created from `main`). All are done by Claude, except where the owner is named.
 
@@ -37,7 +37,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 - [ ] **T6 · Due date** · S02-R5.1–S02-R5.4
   - `DueDateCalculator.swift`, `DueDateCalculatorTests.swift`.
-  - *Break:* the outer `startOfDay`; calendar days replaced by 24-hour blocks; counting from the old due date instead of the completion; the never-completed case.
+  - *Break:* the outer `startOfDay`; calendar days replaced by 24-hour blocks; an edited frequency counting from today instead of the last completion; the never-completed case.
 
 - [ ] **T7 · Chore status** · S02-R6.1–S02-R6.3
   - `ChoreStatus.swift`, `ChoreStatusTests.swift`.
@@ -91,3 +91,5 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 ## Change log
 
 - 2026-11-29: first version.
+- 2026-11-29: tasks approved; T1–T11 to be done in one go.
+- 2026-11-29: T6 *Break* item replaced: the calculator never receives the old due date, so counting from it can't be written.

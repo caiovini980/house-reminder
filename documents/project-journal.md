@@ -22,7 +22,8 @@ A running record of every step in building HouseReminders: what we did, what we 
 14. [Step 14: Stage 02 requirements](#step-14-stage-02-requirements-2026-11-29)
 15. [Step 15: Stage 02 design](#step-15-stage-02-design-2026-11-29)
 16. [Step 16: Stage 02 tasks](#step-16-stage-02-tasks-2026-11-29)
-17. [Current status](#current-status)
+17. [Step 17: Stage 02 implementation](#step-17-stage-02-implementation-2026-11-29)
+18. [Current status](#current-status)
 
 ---
 
@@ -272,17 +273,24 @@ Written on branch `stage/02-domain`, started from `main` after the merge. Twelve
 
 ## Step 16: Stage 02 tasks (2026-11-29)
 
-**File:** [`specs/02-domain/tasks.md`](../specs/02-domain/tasks.md) · **Status:** Draft
+**File:** [`specs/02-domain/tasks.md`](../specs/02-domain/tasks.md) · **Status:** Approved
 
 Twelve tasks: foundations (T1–T5), rules (T6–T8), texts (T9–T10), then checks and pull request (T11–T12). Each code task commits a rule with its tests, and lists which rules are broken on purpose to prove that a test catches it. Pushing waits for the owner, because the repository is public.
+
+## Step 17: Stage 02 implementation (2026-11-29)
+
+The owner approved T1 to T11 in one go. The whole stage was written and passing first, then replayed one task at a time by a script: full unit tests, each listed rule broken on purpose (a test had to fail, not the build), the rule restored, one commit. "Breaks caught" counts those.
+
+| Task | Result |
+|---|---|
+<!-- stage-02-rows -->
 
 ---
 
 ## Current status
 
 - **Done:** stage 01 (Firebase setup), merged to `main`.
-- **Specs approved:** stage 02 requirements and design.
-- **In review:** stage 02 tasks (`specs/02-domain/tasks.md`).
-- **Next:** implement stage 02, starting with T1.
+- **Specs approved:** stage 02 requirements, design and tasks.
+- **In progress:** stage 02 implementation (Step 17).
 - **Code:** anonymous sign-in works; no product features yet.
 - **Git:** on branch `stage/02-domain`, not pushed.
