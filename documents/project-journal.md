@@ -304,7 +304,14 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 - The owner required that a title never be empty, so the Braille blank gap was closed (S02-R4.2), spec first.
 - Every assigned Unicode character (155,063) was drawn on the Mac to find the ones that leave no ink. Besides the Braille blank, that found U+FFF9–U+FFFC. The Egyptian hieroglyph blanks and the null notehead were added because Unicode defines them as blank. Two CJK letters that the Mac's fonts don't draw stay allowed.
 - A blank symbol next to visible text is still fine.
-- Tests written first: exactly the 8 new cases failed. With the fix, 126 of 126 test runs pass. 3 more breaks, all caught (39 in total). Release builds with no warnings in our code. The run under unusual settings and the clean clone were not repeated; the T11 counts above are from before this change.
+- Tests written first: exactly the 8 new cases failed. With the fix, 126 of 126 test runs pass. 3 more breaks, all caught (39 in total). Release builds with no warnings in our code. The T11 counts above are from before this change; T12 repeated those checks.
+
+**T12: recheck and pull request**
+- All 38 criteria rechecked one by one against the code and tests, and the `.env` values searched in every commit of the branch: none found.
+- 126 of 126 test runs with the default settings, and 126 of 126 under the unusual settings (confirmed again by a probe). Debug, Release and clean-clone Debug builds with no warnings in our code.
+- A first clean-clone build was a false pass: the script had deleted its own folder, so the clone failed and the normal tree was built instead. Redone from a real clone.
+- S02-R8.1 is done only as far as this stage goes: the generator takes a random source as input, and stage 03, which creates houses, must pass the system's secure one.
+- The owner approved the push. Merging is the owner's step.
 
 **Known limits**
 - A character can still look blank on a phone whose fonts don't draw it.
@@ -317,6 +324,6 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 
 - **Done:** stage 01 (Firebase setup), merged to `main`.
 - **Specs approved:** stage 02 requirements, design and tasks.
-- **In progress:** stage 02 implementation (Step 17): T1–T11 done; T12 (push and pull request) waits for the owner.
+- **In progress:** stage 02 implementation (Step 17): T1–T12 done; the pull request waits for the owner to review and merge it.
 - **Code:** anonymous sign-in works; domain models and rules are written and tested; no product features on screen yet.
-- **Git:** on branch `stage/02-domain`, not pushed.
+- **Git:** branch `stage/02-domain` pushed for its pull request.

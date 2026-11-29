@@ -65,7 +65,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - Debug and Release builds, and a Debug build of a clean clone.
   - *Verify:* the searches find nothing; every test passes in both runs; no warnings in our code.
 
-- [ ] **T12 · Open the pull request** · S02-R12.1
+- [x] **T12 · Open the pull request** · S02-R12.1
   - Before asking to push: recheck every criterion and search the changes for `.env` values.
   - **Push only after the owner says so**, because the repository is public. Open the PR with every criterion, how it was verified, and the known limits.
   - Roadmap: stage 02 → `Done` once the owner merges it.
