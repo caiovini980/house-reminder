@@ -1,6 +1,6 @@
 # Project Requirements: HouseReminders
 
-**Status:** Approved · **Updated:** 2026-11-22
+**Status:** Approved · **Updated:** 2026-11-29
 
 ## Vision
 
@@ -37,6 +37,7 @@ An iPhone app for a couple to share household chores: see what needs doing, take
 - **R1.6** The app SHALL NOT require an email, password, or paid Apple developer account.
 - **R1.7** A house SHALL have at most 2 members.
 - **R1.8** IF a member enters the invite code of a house that already has 2 members, THEN the app SHALL show an error saying the house is full.
+- **R1.9** WHEN a house is created, the app SHALL name it "Nossa casa".
 
 ### R2. Managing chores
 
@@ -50,6 +51,7 @@ An iPhone app for a couple to share household chores: see what needs doing, take
 - **R2.6** WHEN a house is created, the app SHALL offer a list of suggested chores (e.g. "Wash the dishes", "Sweep the house", "Clean the bathroom") that the member can add with one tap.
 - **R2.7** WHEN a chore is created, it SHALL be available immediately.
 - **R2.8** WHEN the frequency of a chore is edited, the app SHALL recalculate its next due date as the day of its last completion plus the new interval, or make it available now if it was never completed.
+- **R2.9** A chore title SHALL have 1 to 60 characters after removing surrounding spaces. Two chores may have the same title.
 
 ### R3. Claiming, releasing and completing chores
 
@@ -104,7 +106,7 @@ An iPhone app for a couple to share household chores: see what needs doing, take
 - Notifications and reminders.
 - Different points per chore.
 - Assigning chores to someone else.
-- Leaving or switching houses.
+- Leaving, switching or renaming houses.
 - Email login or account recovery (the anonymous identity can be lost if the app is deleted).
 - Android, iPad, widgets, and Apple Watch.
 
@@ -118,3 +120,4 @@ None.
 - 2026-11-22: resolved open questions: 2-member limit (R1.7, R1.8), early completion from Upcoming (R3.7), frequency edit recalculates from last completion (R2.8), members pick their color (R1.1, R6.3).
 - 2026-11-22: NFR2 changed: code and docs in English, UI text in Portuguese. Requirements approved.
 - 2026-11-22: NFR5 amended and NFR5.1 added: conflict-prone actions require a connection (design D4).
+- 2026-11-29: added R1.9 (fixed house name) and R2.9 (title rules), decided for the stage 02 spec.

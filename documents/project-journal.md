@@ -19,7 +19,8 @@ A running record of every step in building HouseReminders: what we did, what we 
 11. [Step 11: Stage 01 design](#step-11-stage-01-design-2026-11-25)
 12. [Step 12: Stage 01 tasks](#step-12-stage-01-tasks-2026-11-25)
 13. [Step 13: Stage 01 implementation](#step-13-stage-01-implementation-2026-11-25)
-14. [Current status](#current-status)
+14. [Step 14: Stage 02 requirements](#step-14-stage-02-requirements-2026-11-29)
+15. [Current status](#current-status)
 
 ---
 
@@ -240,11 +241,29 @@ Progress on [`specs/01-firebase-setup/tasks.md`](../specs/01-firebase-setup/task
 | T16 · Move personal data to `.env` (2026-11-29, before T15) | The GitHub repository is public, so the owner asked for sensitive data in a git-ignored `.env`. An inventory found no API keys, tokens or plist secrets in any file or commit. Moved: member and pet names, Firebase project id, Apple team id (S01-R8, written first). `scripts/setup-env.sh` reads `.env` and generates the ignored `Local.xcconfig`; the docs now use neutral words. Owner's choices: keep all 21 existing commits and the current author email, so those values stay readable in history (the team id and name were already public on `main`). Checks: all targets get the team id from `.env`; tests pass; Debug and Release simulator builds also work without it; the script rejects a missing file, placeholders, a wrong project and shell code; `.env` is ignored and not in the app bundle; no `.env` value remains outside two exempt Xcode file headers. Not checked: signing for a real iPhone. |
 | T15 · Open the pull request (2026-11-29) | Rechecked every S01 criterion, including a Debug build of a clean clone (without the plist and `.env`), then pushed the branch and opened [pull request 1](https://github.com/caiovini980/house-reminder/pull/1) with each criterion, how it was verified, and the known limits. The repository has no CI. The roadmap moves stage 01 to Done once the PR is merged. |
 
+Pull request 1 was reviewed and merged by the owner on 2026-11-29. **Stage 01 is done.**
+
+## Step 14: Stage 02 requirements (2026-11-29)
+
+**File:** [`specs/02-domain/requirements.md`](../specs/02-domain/requirements.md) · **Status:** Draft
+
+Written on branch `stage/02-domain`, started from `main` after the merge. Twelve sections: pure domain, types, frequency, title, due date, status, scoreboard, invite code, errors, suggested chores, tests and delivery.
+
+| Question | Decision |
+|---|---|
+| Dog-walk suggestions | Say "o cachorro"; `DOG_NAME` is not read by anything |
+| Suggested frequencies | Kept as guessed |
+| Valid chore titles | 1 to 60 characters, trimmed, duplicates allowed (new R2.9) |
+| House name | Fixed "Nossa casa"; renaming is for a later version (new R1.9) |
+
+**Corrected in the project design while writing it:** date rules name the Gregorian calendar instead of the device's current one, and a scoreboard period excludes its end, because `DateInterval.contains` includes it and would count a Monday-midnight completion in two weeks. Both this and a third problem were confirmed by running them: adding one day to the start of a day without midnight (São Paulo, 2018-11-04) gives 01:00, so due dates are now always moved to the start of the day.
+
 ---
 
 ## Current status
 
-- **Specs approved:** project requirements, design and roadmap; stage 01 requirements, design and tasks.
-- **In progress:** stage 01 implementation. all tasks (T1–T16) done; the pull request is waiting for the owner's review and merge.
-- **Code:** template removed; minimal entry point in place; Firebase package linked and configured at launch; the app builds and runs; first unit tests pass.
-- **Git:** on branch `stage/01-firebase-setup`; pushed; pull request open.
+- **Done:** stage 01 (Firebase setup), merged to `main`.
+- **In review:** stage 02 requirements (`specs/02-domain/requirements.md`).
+- **Next:** stage 02 design.
+- **Code:** anonymous sign-in works; no product features yet.
+- **Git:** on branch `stage/02-domain`, not pushed.
