@@ -300,8 +300,14 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 - In the second run, a probe test in a throwaway copy confirmed that the unusual settings really took effect. The copy and the simulator were deleted.
 - The clean clone was only built, not tested: without `GoogleService-Info.plist` the Firebase setup can't be exercised there.
 
+**After T11: no blank titles at all**
+- The owner required that a title never be empty, so the Braille blank gap was closed (S02-R4.2), spec first.
+- Every assigned Unicode character (155,063) was drawn on the Mac to find the ones that leave no ink. Besides the Braille blank, that found U+FFF9–U+FFFC. The Egyptian hieroglyph blanks and the null notehead were added because Unicode defines them as blank. Two CJK letters that the Mac's fonts don't draw stay allowed.
+- A blank symbol next to visible text is still fine.
+- Tests written first: exactly the 8 new cases failed. With the fix, 126 of 126 test runs pass. 3 more breaks, all caught (39 in total). Release builds with no warnings in our code. The run under unusual settings and the clean clone were not repeated; the T11 counts above are from before this change.
+
 **Known limits**
-- The invisible-characters rule doesn't cover the Braille blank (U+2800), which Unicode counts as a symbol.
+- A character can still look blank on a phone whose fonts don't draw it.
 - A due date could land on Samoa's skipped day, 30 December 2011 (S02-D5). Past dates only.
 - The stage has no screens, so nothing was checked by running the app by hand. UI tests weren't run.
 

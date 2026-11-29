@@ -40,7 +40,7 @@ Put every rule that has a right answer into pure Swift, fully unit-tested, befor
 ### S02-R4. Chore title (R2.9)
 
 - **S02-R4.1** Spaces and line breaks around a title SHALL be removed.
-- **S02-R4.2** IF the resulting title is empty or has only invisible characters, THEN it SHALL be rejected with "Digite um nome para a tarefa."
+- **S02-R4.2** IF the resulting title is empty or has only characters that show nothing (such as spaces, invisible characters or the Braille blank), THEN it SHALL be rejected with "Digite um nome para a tarefa."
 - **S02-R4.3** IF the resulting title has more than 60 characters, as the member sees them (an emoji or accented letter counts as one), THEN it SHALL be rejected with "Use no máximo 60 caracteres."
 - **S02-R4.4** Two chores MAY have the same title.
 
@@ -124,3 +124,4 @@ None.
 - 2026-11-29: first version, with the owner's decisions on dog-walk titles, suggested frequencies, title rules and house name.
 - 2026-11-29: requirements approved.
 - 2026-11-29: S02-R4.2 also rejects titles made only of invisible characters, found while designing.
+- 2026-11-29: S02-R4.2 covers every character that shows nothing, including the Braille blank (owner: "a title must not be empty").

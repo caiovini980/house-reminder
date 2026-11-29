@@ -30,12 +30,22 @@ nonisolated struct ChoreTitle: Equatable, Sendable {
         text = trimmed
     }
 
+    /// Characters that show nothing, though Unicode counts them as regular ones (design §4).
+    private static let blankSymbols: Set<Unicode.Scalar> = [
+        "\u{2800}", // Braille blank
+        "\u{FFF9}", "\u{FFFA}", "\u{FFFB}", // interlinear annotation marks
+        "\u{FFFC}", // object replacement character
+        "\u{13441}", "\u{13442}", // Egyptian hieroglyph blanks
+        "\u{1D159}", // null notehead
+    ]
+
     /// Trimming alone would accept a title made only of invisible characters.
     private static func looksBlank(_ text: String) -> Bool {
         text.unicodeScalars.allSatisfy {
             $0.properties.isWhitespace
                 || $0.properties.generalCategory == .control
                 || $0.properties.isDefaultIgnorableCodePoint
+                || blankSymbols.contains($0)
         }
     }
 }

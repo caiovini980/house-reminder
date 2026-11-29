@@ -31,6 +31,26 @@ struct ChoreTitleTests {
         #expect(throws: ChoreTitle.Invalid.empty) { try ChoreTitle(raw) }
     }
 
+    /// Characters that show nothing, though Unicode counts them as regular ones.
+    static let blankSymbols = ["\u{2800}", "\u{FFF9}", "\u{FFFA}", "\u{FFFB}", "\u{FFFC}", "\u{13441}", "\u{13442}", "\u{1D159}"]
+
+    @Test(arguments: blankSymbols)
+    func rejectsTitlesMadeOnlyOfBlankSymbols(_ symbol: String) {
+        #expect(throws: ChoreTitle.Invalid.empty) { try ChoreTitle(symbol) }
+        #expect(throws: ChoreTitle.Invalid.empty) { try ChoreTitle(" \(symbol) \u{200D}") }
+    }
+
+    @Test(arguments: blankSymbols)
+    func acceptsBlankSymbolsNextToVisibleText(_ symbol: String) throws {
+        #expect(try ChoreTitle("Varrer\(symbol)casa").text == "Varrer\(symbol)casa")
+    }
+
+    /// Neighbours of the blank symbols, which do show something.
+    @Test(arguments: ["\u{2801}", "\u{FFFD}", "\u{13440}a", "\u{1D158}", ".", "-"])
+    func acceptsVisibleSymbols(_ symbol: String) throws {
+        #expect(try ChoreTitle(symbol).text == symbol)
+    }
+
     @Test func equalTitlesAreAllowed() throws {
         #expect(try ChoreTitle("Varrer") == ChoreTitle(" Varrer "))
     }

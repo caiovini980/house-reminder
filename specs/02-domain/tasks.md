@@ -19,7 +19,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 - [x] **T2 · Chore title** · S02-R4.1–S02-R4.4
   - `ChoreTitle.swift`, `ChoreTitleTests.swift`.
-  - *Break:* trimming; the 60 limit (59 and 61); the invisible-characters rule; one message.
+  - *Break:* trimming; the 60 limit (59 and 61); the invisible-characters rule; the blank-symbols list (removed; one missing; rejecting any title that contains one); one message.
 
 - [x] **T3 · Frequency** · S02-R3.1–S02-R3.3
   - `Frequency.swift` (with `DayCount`), `FrequencyTests.swift`.
@@ -93,3 +93,4 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 - 2026-11-29: first version.
 - 2026-11-29: tasks approved; T1–T11 to be done in one go.
 - 2026-11-29: T6 *Break* item replaced: the calculator never receives the old due date, so counting from it can't be written.
+- 2026-11-29: T2 covers the blank symbols added to S02-R4.2.

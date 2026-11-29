@@ -88,7 +88,7 @@ struct Completion { let id, choreId, choreTitle, memberId: String; let completed
 ```
 
 - **Title length** counts what the member sees (Swift `Character`s), so an emoji family is 1.
-- **Empty title:** a title is empty when nothing is left after trimming, or when every Unicode scalar left is whitespace, control or default-ignorable (`isDefaultIgnorableCodePoint`). The Braille blank (U+2800) is not covered: it is a regular symbol. Trimming alone would accept a title that looks blank.
+- **Empty title:** a title is empty when nothing is left after trimming, or when every Unicode scalar left is whitespace, control or default-ignorable (`isDefaultIgnorableCodePoint`). Unicode counts a few characters that show nothing as regular ones, so they are listed by hand: the Braille blank (U+2800), U+FFF9–U+FFFC, the Egyptian hieroglyph blanks (U+13441, U+13442) and the null notehead (U+1D159). They are rejected only when the title has nothing else. Trimming alone would accept a title that looks blank.
 - **Messages:** `empty` → "Digite um nome para a tarefa." · `tooLong` → "Use no máximo 60 caracteres."
 - `Completion.choreTitle` is a plain `String`: it is history, so it isn't checked again if the title rules change.
 
@@ -201,3 +201,4 @@ None.
 
 - 2026-11-29: first version.
 - 2026-11-29: design approved.
+- 2026-11-29: empty titles also cover the blank characters Unicode counts as regular ones.
