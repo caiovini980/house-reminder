@@ -13,6 +13,7 @@ nonisolated enum SignInFailure: Equatable, Sendable {
     case noNetwork
     case anonymousDisabled
     case tooManyRequests
+    case cancelled
     case unexpected(domain: String, code: Int)
 
     /// Which named error code means which failure. Names refer to entries in `ErrorCodes`.
@@ -24,6 +25,7 @@ nonisolated enum SignInFailure: Equatable, Sendable {
         ("firebaseAuth", "operationNotAllowed", .anonymousDisabled),
         ("firebaseAuth", "adminRestrictedOperation", .anonymousDisabled),
         ("firebaseAuth", "tooManyRequests", .tooManyRequests),
+        ("url", "cancelled", .cancelled),
     ]
 
     init(domain: String, code: Int) {
@@ -34,6 +36,10 @@ nonisolated enum SignInFailure: Equatable, Sendable {
     }
 
     init(error: Error) {
+        if error is CancellationError {
+            self = .cancelled
+            return
+        }
         let error = error as NSError
         self.init(domain: error.domain, code: error.code)
     }
@@ -44,6 +50,7 @@ nonisolated enum SignInFailure: Equatable, Sendable {
         case .noNetwork: "Sem internet."
         case .anonymousDisabled: "Login anônimo desativado no Firebase."
         case .tooManyRequests: "Muitas tentativas. Aguarde um pouco e tente de novo."
+        case .cancelled: "O login foi cancelado."
         case .unexpected: "Erro inesperado."
         }
     }

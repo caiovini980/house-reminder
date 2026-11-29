@@ -50,8 +50,6 @@ final class SessionStore {
 
         do {
             phase = .signedIn(uid: try await auth.signInAnonymously())
-        } catch is CancellationError {
-            // The view went away mid sign-in. Stay in `.connecting` so `start()` can run again.
         } catch {
             phase = .failed(SignInFailure(error: error))
         }

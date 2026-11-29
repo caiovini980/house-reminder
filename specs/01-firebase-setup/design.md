@@ -1,6 +1,6 @@
 # Stage 01 Design: Firebase setup
 
-**Status:** Approved · **Updated:** 2026-11-25 · **Implements:** [requirements.md](requirements.md) · **Follows:** [project design](../00-project/design.md)
+**Status:** Approved · **Updated:** 2026-11-29 · **Implements:** [requirements.md](requirements.md) · **Follows:** [project design](../00-project/design.md)
 
 ## 1. Overview
 
@@ -148,7 +148,7 @@ protocol AuthService {
 | Retry tapped | back to `.connecting`, sign in again; the button is not shown while connecting, so double taps can't start two sign-ins | S01-R5.5 |
 | `start()` called again after it finished, or `retry()` outside `.failed` | ignored | S01-R5.2 |
 | A call while sign-in is already running | ignored, so two anonymous users can't be created | S01-R5.2 |
-| Sign-in cancelled (the view went away) | stays `.connecting`, so `start()` can run again; not shown as an error | S01-R5.1 |
+| Sign-in cancelled (e.g. the view went away) | `.failed(.cancelled)`: shows the message and the retry button; `start()` doesn't restart it on its own | S01-R5.5 |
 
 `RootView` calls `start()` from `.task`, so it runs once when the view appears. In stage 03/04, `HouseStore` takes the uid from `SessionStore` and adds the onboarding/ready phases described in the project design.
 
@@ -161,6 +161,7 @@ Pure Swift, built from an error's `domain` and `code`, so it can be tested witho
 | `.noNetwork` | `FIRAuthErrorDomain` 17020 (`networkError`), or `NSURLErrorDomain` -1009 / -1020 / -1001 (no connection, data not allowed, timed out) | "Sem internet." |
 | `.anonymousDisabled` | `FIRAuthErrorDomain` 17006 (`operationNotAllowed`) or 17085 (`adminRestrictedOperation`) | "Login anônimo desativado no Firebase." |
 | `.tooManyRequests` | `FIRAuthErrorDomain` 17010 (`tooManyRequests`) | "Muitas tentativas. Aguarde um pouco e tente de novo." |
+| `.cancelled` | Swift's `CancellationError` (matched by type), or `NSURLErrorDomain` -999 (cancelled) | "O login foi cancelado." |
 | `.unexpected(domain:code:)` | anything else | "Erro inesperado." |
 
 - `fullMessage` = `"Não foi possível conectar. " + message`, for example "Não foi possível conectar. Sem internet."
@@ -222,3 +223,4 @@ None.
 - 2026-11-25: §4 console paths updated to the new sidebar (Security → Authentication, Databases & storage → Firestore); there is no "Build" menu anymore.
 - 2026-11-25: error codes moved to `Domain/ErrorCodes.swift` as name → value dictionaries, referenced everywhere they're used, with a test that every name used exists (Caio's request after T10).
 - 2026-11-29: §6 `SessionStore` table gained the repeated-call, concurrent-call and cancellation rows (stage 01, T12).
+- 2026-11-29: a cancelled sign-in is now shown to the member as `.cancelled`, replacing the earlier "stays `.connecting`" row (§6).

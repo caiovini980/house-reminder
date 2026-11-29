@@ -23,6 +23,7 @@ struct SignInFailureTests {
     static let noNetwork = "Não foi possível conectar. Sem internet."
     static let anonymousDisabled = "Não foi possível conectar. Login anônimo desativado no Firebase."
     static let tooManyRequests = "Não foi possível conectar. Muitas tentativas. Aguarde um pouco e tente de novo."
+    static let cancelled = "Não foi possível conectar. O login foi cancelado."
     static let unexpected = "Não foi possível conectar. Erro inesperado."
 
     static let cases: [Case] = [
@@ -33,6 +34,7 @@ struct SignInFailureTests {
         Case(domainName: "firebaseAuth", codeName: "operationNotAllowed", expected: .anonymousDisabled, fullMessage: anonymousDisabled),
         Case(domainName: "firebaseAuth", codeName: "adminRestrictedOperation", expected: .anonymousDisabled, fullMessage: anonymousDisabled),
         Case(domainName: "firebaseAuth", codeName: "tooManyRequests", expected: .tooManyRequests, fullMessage: tooManyRequests),
+        Case(domainName: "url", codeName: "cancelled", expected: .cancelled, fullMessage: cancelled),
     ]
 
     @Test("Maps each known error to its cause and message", arguments: cases)
@@ -74,11 +76,19 @@ struct SignInFailureTests {
         #expect(SignInFailure(error: NSError(domain: domain, code: code)) == .noNetwork)
     }
 
+    @Test("Maps Swift task cancellation to cancelled")
+    func mapsTaskCancellation() {
+        let failure = SignInFailure(error: CancellationError())
+        #expect(failure == .cancelled)
+        #expect(failure.fullMessage == Self.cancelled)
+    }
+
     @Test("Shows the error code only for unexpected errors (S01-R5.7)")
     func debugCodeOnlyForUnexpected() {
         #expect(SignInFailure.unexpected(domain: "SomeOtherDomain", code: 42).debugCode == "SomeOtherDomain 42")
         #expect(SignInFailure.noNetwork.debugCode == nil)
         #expect(SignInFailure.anonymousDisabled.debugCode == nil)
         #expect(SignInFailure.tooManyRequests.debugCode == nil)
+        #expect(SignInFailure.cancelled.debugCode == nil)
     }
 }

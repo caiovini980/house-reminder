@@ -1,6 +1,6 @@
 # Stage 01 Requirements: Firebase setup
 
-**Status:** Approved · **Updated:** 2026-11-25 · **Refines:** NFR1, NFR3, R1.6 ([project requirements](../00-project/requirements.md))
+**Status:** Approved · **Updated:** 2026-11-29 · **Refines:** NFR1, NFR3, R1.6 ([project requirements](../00-project/requirements.md))
 
 ## Goal
 
@@ -64,6 +64,7 @@ Leave the project clean and connected: the template code is gone, the folder lay
   | No network connection | "Sem internet." |
   | Anonymous sign-in disabled in the Firebase console | "Login anônimo desativado no Firebase." |
   | Too many attempts in a short time | "Muitas tentativas. Aguarde um pouco e tente de novo." |
+  | Sign-in cancelled before it finished | "O login foi cancelado." |
   | Any other error | "Erro inesperado." |
 
   Example: "Não foi possível conectar. Sem internet."
@@ -100,3 +101,4 @@ None.
 - 2026-11-25: S01-R5 reviewed: S01-R5.5 now shows the cause of the sign-in failure (table of causes and messages); added S01-R5.7 (error code in Debug for unexpected errors).
 - 2026-11-25: S01-R5 approved.
 - 2026-11-25: S01-R6 reviewed: added S01-R6.3 (unit test for the error-to-message mapping). S01-R7 reviewed, no changes. Stage 01 requirements approved.
+- 2026-11-29: S01-R5.5 gained the "sign-in cancelled" cause and its message (Caio's request after T12).

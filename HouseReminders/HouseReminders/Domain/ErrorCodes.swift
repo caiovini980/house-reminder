@@ -28,6 +28,7 @@ nonisolated enum ErrorCodes {
             "adminRestrictedOperation": 17085,  // AuthErrorCode.adminRestrictedOperation
         ],
         "url": [
+            "cancelled": NSURLErrorCancelled,                          // -999
             "timedOut": NSURLErrorTimedOut,                            // -1001
             "notConnectedToInternet": NSURLErrorNotConnectedToInternet, // -1009
             "dataNotAllowed": NSURLErrorDataNotAllowed,                // -1020
