@@ -285,6 +285,7 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 |---|---|
 | T1 · Calendar and fixed test dates | Added `AppCalendar.swift`, `AppCalendarTests.swift`, `TestDates.swift`. 17 test runs pass, no warnings in our code. Breaks caught: 2 of 2. |
 | T2 · Chore title | Added `ChoreTitle.swift`, `ChoreTitleTests.swift`. 36 test runs pass, no warnings in our code. Breaks caught: 5 of 5. |
+| T3 · Frequency | Added `Frequency.swift`, `FrequencyTests.swift`. 47 test runs pass, no warnings in our code. Breaks caught: 5 of 5. |
 <!-- stage-02-rows -->
 
 ---

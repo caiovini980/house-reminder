@@ -21,7 +21,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `ChoreTitle.swift`, `ChoreTitleTests.swift`.
   - *Break:* trimming; the 60 limit (59 and 61); the invisible-characters rule; one message.
 
-- [ ] **T3 · Frequency** · S02-R3.1–S02-R3.3
+- [x] **T3 · Frequency** · S02-R3.1–S02-R3.3
   - `Frequency.swift` (with `DayCount`), `FrequencyTests.swift`.
   - *Break:* each end of 1–365; the weekly interval.
 
