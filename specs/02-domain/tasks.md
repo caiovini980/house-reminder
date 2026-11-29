@@ -53,7 +53,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
   - `HouseError.swift`, `HouseErrorTests.swift`.
   - *Break:* one message.
 
-- [ ] **T10 · Suggested chores** · S02-R10.1, S02-R10.2
+- [x] **T10 · Suggested chores** · S02-R10.1, S02-R10.2
   - `SuggestedChores.swift`, `SuggestedChoresTests.swift`.
   - *Break:* the order; one frequency.
 

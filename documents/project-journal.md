@@ -292,6 +292,7 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 | T7 · Chore status | Added `ChoreStatus.swift`, `ChoreStatusTests.swift`. 88 test runs pass, no warnings in our code. Breaks caught: 4 of 4. |
 | T8 · Scoreboard | Added `Scoreboard.swift`, `ScoreboardTests.swift`. 100 test runs pass, no warnings in our code. Breaks caught: 6 of 6. |
 | T9 · House errors | Added `HouseError.swift`, `HouseErrorTests.swift`. 101 test runs pass, no warnings in our code. Breaks caught: 1 of 1. |
+| T10 · Suggested chores | Added `SuggestedChores.swift`, `SuggestedChoresTests.swift`. 104 test runs pass, no warnings in our code. Breaks caught: 3 of 3. |
 <!-- stage-02-rows -->
 
 ---
