@@ -59,7 +59,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 ## D. Verify and deliver
 
-- [ ] **T11 · Whole-stage checks** · S02-R1.1–S02-R1.4, S02-R11.1–S02-R11.3
+- [x] **T11 · Whole-stage checks** · S02-R1.1–S02-R1.4, S02-R11.1–S02-R11.3
   - Purity search from [design §10](design.md#10-tests-s02-r11).
   - Full suite with the default settings, then in a temporary simulator set to another region, calendar and time zone; the simulator is deleted afterwards.
   - Debug and Release builds, and a Debug build of a clean clone.

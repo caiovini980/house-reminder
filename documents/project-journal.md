@@ -293,7 +293,17 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 | T8 · Scoreboard | Added `Scoreboard.swift`, `ScoreboardTests.swift`. 100 test runs pass, no warnings in our code. Breaks caught: 6 of 6. |
 | T9 · House errors | Added `HouseError.swift`, `HouseErrorTests.swift`. 101 test runs pass, no warnings in our code. Breaks caught: 1 of 1. |
 | T10 · Suggested chores | Added `SuggestedChores.swift`, `SuggestedChoresTests.swift`. 104 test runs pass, no warnings in our code. Breaks caught: 3 of 3. |
-<!-- stage-02-rows -->
+| T11 · Whole-stage checks | Purity search: nothing in the code (one hit, a stage 01 comment that says not to import Firebase). Full suite: 104 of 104 with the default settings, and 104 of 104 in a temporary simulator set to Arabic (Saudi Arabia), Umm al-Qura calendar, week starting on Sunday and UTC+14 (Kiritimati). Debug, Release and clean-clone Debug builds succeed with no warnings in our code. |
+
+**Notes**
+- All 36 deliberate breaks were caught by a test.
+- In the second run, a probe test in a throwaway copy confirmed that the unusual settings really took effect. The copy and the simulator were deleted.
+- The clean clone was only built, not tested: without `GoogleService-Info.plist` the Firebase setup can't be exercised there.
+
+**Known limits**
+- The invisible-characters rule doesn't cover the Braille blank (U+2800), which Unicode counts as a symbol.
+- A due date could land on Samoa's skipped day, 30 December 2011 (S02-D5). Past dates only.
+- The stage has no screens, so nothing was checked by running the app by hand. UI tests weren't run.
 
 ---
 
@@ -301,6 +311,6 @@ The owner approved T1 to T11 in one go. The whole stage was written and passing 
 
 - **Done:** stage 01 (Firebase setup), merged to `main`.
 - **Specs approved:** stage 02 requirements, design and tasks.
-- **In progress:** stage 02 implementation (Step 17).
-- **Code:** anonymous sign-in works; no product features yet.
+- **In progress:** stage 02 implementation (Step 17): T1–T11 done; T12 (push and pull request) waits for the owner.
+- **Code:** anonymous sign-in works; domain models and rules are written and tested; no product features on screen yet.
 - **Git:** on branch `stage/02-domain`, not pushed.
