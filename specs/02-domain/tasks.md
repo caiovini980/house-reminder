@@ -49,7 +49,7 @@ Tasks run in order, one commit each on `stage/02-domain` (already created from `
 
 ## C. Texts
 
-- [ ] **T9 · House errors** · S02-R9.1
+- [x] **T9 · House errors** · S02-R9.1
   - `HouseError.swift`, `HouseErrorTests.swift`.
   - *Break:* one message.
 
